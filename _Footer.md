@@ -1,3 +1,1 @@
-```js
-freebird team
-```
+> freebird team
