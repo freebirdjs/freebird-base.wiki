@@ -6,12 +6,12 @@
 * [[Device]]
 * [[Gadget]]
 
-**User Docs**
+**Basic Usage**
 
 * [[Foo]]
 * [[Bar|FAQ]]
 
-**User Docs**
+**Advanced Topics**
 
 * [[Foo]]
 * [[Bar|FAQ]]
