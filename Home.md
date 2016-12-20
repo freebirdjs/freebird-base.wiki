@@ -1,3 +1,5 @@
+<< This page is under construction >>
+
 ## Welcome to the freebird-base wiki!
 
 **freebird-base** provides the base classes including [[Netcore]], [[Device]], and [[Gadget]] used by [freebird](https://github.com/freebirdjs/freebird) IoT network and application framework. These classes are abstractions of the network controller, network device, and real appliance, respectively.  
