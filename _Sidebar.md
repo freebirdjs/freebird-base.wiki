@@ -1,4 +1,4 @@
-**User Docs**
+**Main Classes**
 
 * [[Foo]]
 * [[Bar|FAQ]]
