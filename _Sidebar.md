@@ -2,7 +2,7 @@
 
 **Main Classes**
 
-* [[Netcore]]
+* [[Netcore | Netcore Class]]
 * [[Device]]
 * [[Gadget]]
 
