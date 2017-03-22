@@ -13,7 +13,7 @@
 
 **Advanced Topics**
 
-* [[Foo]]
+* [[How to build a netcore]]
 * [[Bar|FAQ]]
   
 **Under the Hood**
