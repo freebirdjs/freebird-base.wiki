@@ -34,5 +34,5 @@ Here is another example:
 * It is a simple one-device-with-one-gadget machine.  
 * We can say "there is only one **gadget**(a light switch) implemented on a TI CC2540 BLE SoC **device**."
 
-The last question here is _**who manages the machine network**_? Obviously, it's the _**Netcore**_ which permits devices to join the network, removes a device from the network, and bans a device, like so.  
+The last question here is _**who manages the machine network**_? Obviously, it's the _**Netcore**_ which starts a network, permits devices to join the network, removes a device from the network, and bans a device, like so.  
 
