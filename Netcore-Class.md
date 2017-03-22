@@ -1,29 +1,29 @@
 # Netcore Class
 The Netcore Class provides methods for network management.  
 
-| API                                     | Description                                                                                                                                                         |
-|-----------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| [getName()](#API_getName)               | Get netcore name.                                                                                                                                                   |
-| [isEnabled()](#API_isEnabled)           | To see if the netcore is enabled.                                                                                                                                   |
-| [isRegistered()](#API_isRegistered)     | To see if the netcore has been registered to freebird.                                                                                                              |
-| [isJoinable()](#API_isJoinable)         | To see if the netcore is currently allowing devices to join the network.                                                                                            |
-| [enable()](#API_enable)                 | Enable netcore. Transportation is active when netcore is enabled.                                                                                                   |
-| [disable()](#API_disable)               | Disable netcore. Any transportation will be inactivated if netcore is disabled, and remote operations are inapplicable.                                             |
-| [dump()](#API_dump)                     | Dump information about this netcore.                                                                                                                                |
-| [start()](#API_start)                   | Start the netcore. This is different from `enable()` which turns transportation on. `start()` is highly depending on the low-layer driver of the network contoller. |
-| [stop()](#API_stop)                     | Stop the netcore. This is different from `disable()` which turns transportation off. `stop()` is highly depending on the low-layer driver of the network contoller. |
-| [reset()](#API_reset)                   | Reset the network controller.                                                                                                                                       |
-| [permitJoin()](#API_permitJoin)         | Let the netcore allow devices to join its network.                                                                                                                  |
-| [remove()](#API_remove)                 | Remove a remote device from the network.                                                                                                                            |
-| [ban()](#API_ban)                       | Ban a device from the network. Once a device is banned, it can never join the network unless you unban it.                                                          |
-| [unban()](#API_unban)                   | Unban a device.                                                                                                                                                     |
-| [ping()](#API_ping)                     | Ping a remote device.                                                                                                                                               |
-| [maintain()](#API_maintain)             | Maintain all remote devices of the netcore. This will refresh devices information by rediscovering the remote devices.                                              |
-| [getTraffic()](#API_getTraffic)         | Get traffic record of the netcore.                                                                                                                                  |
-| [resetTraffic()](#API_resetTraffic)     | Reset the traffic record.                                                                                                                                           |
-| [getBlacklist()](#API_getBlacklist)     | Get the blacklist of banned devices. This method returns an array of permanent addresses.                                                                           |
-| [clearBlacklist()](#API_clearBlacklist) | Clear the blacklist. This will simply unban all banned devices.                                                                                                     |
-| [isBlacklisted()](#API_isBlacklisted)   | To see if a device is banned.                                                                                                                                       |
+| API                                     | Description                                                                               |
+|-----------------------------------------|-------------------------------------------------------------------------------------------|
+| [getName()](#API_getName)               | Get netcore name.                                                                         |
+| [isEnabled()](#API_isEnabled)           | To see if the netcore is enabled.                                                         |
+| [isRegistered()](#API_isRegistered)     | To see if the netcore has been registered to freebird.                                    |
+| [isJoinable()](#API_isJoinable)         | To see if the netcore is currently allowing devices to join the network.                  |
+| [enable()](#API_enable)                 | Enable netcore. Transportation is active when netcore is enabled.                         |
+| [disable()](#API_disable)               | Disable netcore. Any transportation will be inactivated.                                  |
+| [dump()](#API_dump)                     | Dump information about this netcore.                                                      |
+| [start()](#API_start)                   | Start the netcore.                                                                        |
+| [stop()](#API_stop)                     | Stop the netcore.                                                                         |
+| [reset()](#API_reset)                   | Reset the network controller.                                                             |
+| [permitJoin()](#API_permitJoin)         | Let the netcore allow devices to join its network.                                        |
+| [remove()](#API_remove)                 | Remove a remote device from the network.                                                  |
+| [ban()](#API_ban)                       | Ban a device from the network.                                                            |
+| [unban()](#API_unban)                   | Unban a device.                                                                           |
+| [ping()](#API_ping)                     | Ping a remote device.                                                                     |
+| [maintain()](#API_maintain)             | Maintain all remote devices of the netcore.                                               |
+| [getTraffic()](#API_getTraffic)         | Get traffic record of the netcore.                                                        |
+| [resetTraffic()](#API_resetTraffic)     | Reset the traffic record.                                                                 |
+| [getBlacklist()](#API_getBlacklist)     | Get the blacklist of banned devices. This method returns an array of permanent addresses. |
+| [clearBlacklist()](#API_clearBlacklist) | Clear the blacklist. This will simply unban all banned devices.                           |
+| [isBlacklisted()](#API_isBlacklisted)   | To see if a device is banned.                                                             |
 
 * API for Netcore Implementers
     * Please refer to [How to create your own netcore](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreBuild.md)
