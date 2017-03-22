@@ -3,7 +3,7 @@
 **Overview**
 
 * [What is freebird-base?](#WHAT)
-* Why Netcore, Device, and Gadget?
+* [Why Netcore, Device, and Gadget?](#WHY)
 
 **Main Classes**
 
