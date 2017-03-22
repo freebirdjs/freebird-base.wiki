@@ -1,5 +1,3 @@
-How to create your own netcore
-========================
 
 This document introduces things that you should know about how to create your own netcore for freebird framework.
 
