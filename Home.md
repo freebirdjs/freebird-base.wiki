@@ -6,9 +6,9 @@
   
 | Class Description                                                                                                     | Example                                                                               |
 |-----------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
-| [[ _Netcore_ | Netcore Class]] is a network controller responsible for message transportation and network management. | A zigbee coordinator or a BLE central controller.                                     |
-| [[ _Device_ | Device Class]] is a wired/wireless machine in the network.                                              | A zigbee end-device, a BLE peripheral, a MQTT client, or a CoAP server(LWM2M client). |
-| [[ _Gadget_ | Gadget Class]] represents something specific and functional in our life.                                | A temperature sensor, a light switch, or a barometer.                                 |
+| [[ Netcore | Netcore Class]] is a network controller responsible for message transportation and network management. | A zigbee coordinator or a BLE central controller.                                     |
+| [[ Device | Device Class]] is a wired/wireless machine in the network.                                              | A zigbee end-device, a BLE peripheral, a MQTT client, or a CoAP server(LWM2M client). |
+| [[ Gadget | Gadget Class]] represents something specific and functional in our life.                                | A temperature sensor, a light switch, or a barometer.                                 |
   
 
 <a name="WHY"></a>
