@@ -15,7 +15,13 @@
 <br />
 
 ## Why Netcore, Device, and Gadget?
+  
+<br />
 
+> The concept of Netcore, Device, and Gadget in freebird framework well separates the machine management and application management from each other. This brings developers a more clear, convenient and flexible way in building up a IoT machine network.
+  
+<br />
+  
 To explain why we need these three base classes, let's take a wifi weather station in a machine network for example:  
 
 * The weather station is made up of a temperature, a humidity, and a pm2.5 sensor, where **each sensor is a gadget** living on the WiFi-connected device.  
@@ -28,6 +34,5 @@ Here is another example:
 * It is a simple one-device-with-one-gadget machine.  
 * We can say "there is only one **gadget**(a light switch) implemented on a TI CC2540 BLE SoC **device**."
 
-The concept of net, dev, and gad subsystems in freebird framework well separates the machine management and application management from each other. This brings developers a more clear, convenient and flexible way in building up a IoT machine network.
+The last question here is _**who manages the machine network**_? Obviously, it's the _**Netcore**_ which permits devices to join the network, removes a device from the network, and bans a device, like so.  
 
-[[to topic1 | topic1]]
