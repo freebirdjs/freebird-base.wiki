@@ -1,4 +1,3 @@
-# Gadget Class
 The Gadget Class defines a gadget which is a single and small application, such as a temperature sensor, a light switch, and a barometer. This document will show you what methods does a gadget have.  
 
 * Basic Methods
