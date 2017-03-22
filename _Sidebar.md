@@ -3,8 +3,8 @@
 **Main Classes**
 
 * [[Netcore | Netcore Class]]
-* [[Device]]
-* [[Gadget]]
+* [[Device | Device Class]]
+* [[Gadget | Gadget Class]]
 
 **Basic Usage**
 
