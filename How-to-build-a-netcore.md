@@ -7,6 +7,43 @@ This document introduces things that you should know about how to create your ow
 
 Netcore is a network controller which equips with implementation of freebird-defined methods to accomplish operations of network transportation and management.  
 
+### The implementer should provide the implemention of the following methods on a **netcore**:
+
+| API                               | Mandatory | Description                                                       |
+|-----------------------------------|-----------|-------------------------------------------------------------------|
+| [_cookRawDev()](#API__cookRawDev) | Required  | To see if this gadget is enabled.                                 |
+| [_cookRawGad()](#API__cookRawGad) | Required  | To see if this gadget is registered to freebird framework.        |
+| [start()](#API_start)             | Required  | Start the physical controller.                                    |
+| [stop()](#API_stop)               | Required  | Stop the physical controller.                                     |
+| [reset()](#API_reset)             | Required  | Reset the physical controller.                                    |
+| [permitJoin()](#API_permitJoin)   | Required  | Let the controller allow devices to join the established network. |
+| [remove()](#API_remove)           | Required  | Remove a remote device from the network.                          |
+| [ban()](#API_ban)                 | Optional  | Ban a device from the network.                                    |
+| [unban()](#API_unban)             | Optional  | Unban a device.                                                   |
+| [ping()](#API_ping)               | Required  | Ping a remote device.                                             |
+
+### The implementer should provide the implemention of the following methods on a **device**:
+
+| API                         | Mandatory | Description                                           |
+|-----------------------------|-----------|-------------------------------------------------------|
+| [read()](#API_read)         | Required  | Read device attribute from the remote device.         |
+| [write()](#API_write)       | Required  | Remotely write a value to an attribute on the device. |
+| [identify()](#API_identify) | Optional  | Identify a device in the network.                     |
+
+
+### The implementer should provide the implemention of the following methods on a **device**:
+
+| API                                     | Mandatory | Description                                                      |
+|-----------------------------------------|-----------|------------------------------------------------------------------|
+| [read()](#API_read)                     | Required  | Read an attribute from a gadget on the remote device.            |
+| [write()](#API_write)                   | Required  | Remotely write the value to an attribute on the gadget.          |
+| [exec()](#API_exec)                     | Optional  | Remotely invoke the procedure on this gadget.                    |
+| [readReportCfg()](#API_readReportCfg)   | Optional  | Get the report settings from the gadget.                         |
+| [writeReportCfg()](#API_writeReportCfg) | Optional  | Write the report configuration to a gadget on the remote device. |
+
+
+
+
 <a name="Data_Model"></a>
 <br />
 ********************************************
