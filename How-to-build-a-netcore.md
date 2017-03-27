@@ -3,7 +3,7 @@ This document introduces things that you should know about how to create your ow
 <a name="Netcore"></a>
 <br />
 ********************************************
-## 1. What is netcore?
+## 1. What is a netcore?
 
 Netcore is a network controller which equips with implementation of freebird-defined methods to accomplish operations of network transportation and management.  
 
