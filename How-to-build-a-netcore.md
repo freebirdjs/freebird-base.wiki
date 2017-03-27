@@ -1,5 +1,18 @@
 This document introduces things that you should know about how to create your own netcore for freebird framework.
 
+## Content
+
+1. [What is a netcore](#Netcore)
+2. [Unified Data Model](#Data_Model)
+3. [Implementers Responsibilties](#Developers)
+4. [Device instance data settings](#Info_Dev)
+5. [Device instance data settings](#Info_Dev)
+
+
+<br />
+********************************************
+## 4. Unified Device Data Model: device instance data settings
+
 <a name="Netcore"></a>
 <br />
 ********************************************
@@ -16,7 +29,7 @@ Netcore is a network controller which equips with implementation of freebird-def
 | [start()](#API_start)             | Required  | Start the physical controller.                                    |
 | [stop()](#API_stop)               | Required  | Stop the physical controller.                                     |
 | [reset()](#API_reset)             | Required  | Reset the physical controller.                                    |
-| [permitJoin()](#API_permitJoin)   | Required  | Let the controller allow devices to join the established network. |
+| [permitJoin()](#API_permitJoin)   | Required  | Allow devices to join the established network.                    |
 | [remove()](#API_remove)           | Required  | Remove a remote device from the network.                          |
 | [ban()](#API_ban)                 | Optional  | Ban a device from the network.                                    |
 | [unban()](#API_unban)             | Optional  | Unban a device.                                                   |
