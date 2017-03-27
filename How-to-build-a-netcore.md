@@ -288,7 +288,7 @@ To set panel information for a gadget, use its method `gad.set('panel', panelInf
 ### new Netcore(name, controller, protocol[, opt])
 
 Netcore constructor. It is suggested to use freebird-base `.createNetcore()` method to create a new instance of Netcore.  
-  
+* Implementer calls
 
 **Arguments:**  
 
@@ -340,7 +340,8 @@ var nc = fbBase.createNetcore('freebird-netcore-ble', controller, {
 
 <a name ="API__cookRawDev"></a>
 ********************************************
-### _cookRawDev(dev, rawDev, done)
+### _cookRawDev(dev, rawDev, done) - _Implementer provides_
+* Implementer provides
 
 According to the low-level device data object `rawDev`, use `dev.set('net')` and `dev.set('attrs')` to fill the [**Device  Instance Data**](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreBuild_cht.md#Info_Dev). At the end, call `done(err, dev)` return to netcore。  
 
@@ -379,7 +380,7 @@ nc._cookRawDev = function (dev, rawDev, done) {
 <a name ="API__cookRawGad"></a>
 <br />
 ********************************************
-### _cookRawGad(gad, rawGad, done)
+### _cookRawGad(gad, rawGad, done) - _Implementer provides_
 
 According to the low-level gadget data object `rawGad`, Use `gad.set('panel')` and `gad.set('attrs')` to fill the [**Gadget Instance Data**](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreBuild_cht.md#Info_Gad). At the end, call `done(err, gad)` return to netcore。  
 
@@ -415,7 +416,7 @@ nc._cookRawGad = function (gad, rawGad, done) {
 <a name ="API_start"></a>
 <br />
 ********************************************
-### start(callback)
+### start(callback) - _Implementer provides_
 
 Start low-level controller.
 
@@ -443,7 +444,7 @@ var netDrvs = {
 <a name ="API_stop"></a>
 <br />
 ********************************************
-### stop(callback)
+### stop(callback) - _Implementer provides_
 
 Stop low-level controller.
 
@@ -471,7 +472,7 @@ var netDrvs = {
 <a name ="API_reset"></a>
 <br />
 ********************************************
-### reset(mode, callback)
+### reset(mode, callback) - _Implementer provides_
 
 Reset low-level controller.
 
@@ -500,7 +501,7 @@ var netDrvs = {
 <a name ="API_permitJoin"></a>
 <br />
 ********************************************
-### permitJoin(duration, callback)
+### permitJoin(duration, callback) - _Implementer provides_
 
 Let low-level controller allow devices to join its network. 
 
@@ -529,7 +530,7 @@ var netDrvs = {
 <a name ="API_remove"></a>
 <br />
 ********************************************
-### remove(permAddr, callback)
+### remove(permAddr, callback) - _Implementer provides_
 
 Remove a remote device from the network.
 
@@ -558,7 +559,7 @@ var netDrvs = {
 <a name ="API_ban"></a>
 <br />
 ********************************************
-### ban(permAddr, callback)
+### ban(permAddr, callback) - _Implementer provides_
 
 Ban a device from the network. This driver is optional. 
 
@@ -587,7 +588,7 @@ var netDrvs = {
 <a name ="API_unban"></a>
 <br />
 ********************************************
-### unban(permAddr, callback)
+### unban(permAddr, callback) - _Implementer provides_
 
 Unban a device. This driver is optional. 
 
@@ -616,7 +617,7 @@ var netDrvs = {
 <a name ="API_ping"></a>
 <br />
 ********************************************
-### ping(permAddr, callback)
+### ping(permAddr, callback) - _Implementer provides_
 
 Ping a remote device.  
 
@@ -649,7 +650,7 @@ var netDrvs = {
 
 <a name ="API_read"></a>
 ********************************************
-### read(permAddr, attrName, callback)
+### read(permAddr, attrName, callback) - _Implementer provides_
 
 Read device attribute from the remote device.
 
@@ -679,7 +680,7 @@ var devDrvs = {
 <a name ="API_write"></a>
 <br />
 ********************************************
-### write(permAddr, attrName, val, callback)
+### write(permAddr, attrName, val, callback) - _Implementer provides_
 
 Remotely write a value to an attribute on the device.
 
@@ -709,7 +710,7 @@ var devDrvs = {
 <a name ="API_identify"></a>
 <br />
 ********************************************
-### identify(permAddr, callback)
+### identify(permAddr, callback) - _Implementer provides_
 
 Identify a device in the network. If remote device does not implement this feature, it would be inapplicable.
 
@@ -742,7 +743,7 @@ var devDrvs = {
 
 <a name ="API_read"></a>
 ********************************************
-### read(permAddr, auxId, attrName, callback)
+### read(permAddr, auxId, attrName, callback) - _Implementer provides_
 
 Read an attribute from a gadget on the remote device.
 
@@ -773,7 +774,7 @@ var gadDrvs = {
 <a name ="API_write"></a>
 <br />
 ********************************************
-### write(permAddr, auxId, attrName, val, callback)
+### write(permAddr, auxId, attrName, val, callback) - _Implementer provides_
 
 Remotely write the value to an attribute on the gadget.
 
@@ -805,7 +806,7 @@ var gadDrvs = {
 <a name ="API_exec"></a>
 <br />
 ********************************************
-### exec(permAddr, auxId, attrName, args, callback)
+### exec(permAddr, auxId, attrName, args, callback) - _Implementer provides_
 
 Remotely invoke the procedure on this gadget. This driver is optional. 
 
@@ -837,7 +838,7 @@ var gadDrvs = {
 <a name ="API_readReportCfg"></a>
 <br />
 ********************************************
-### readReportCfg(permAddr, auxId, attrName, callback)
+### readReportCfg(permAddr, auxId, attrName, callback) - _Implementer provides_
 
 Remotely get the report settings from the gadget. This driver is optional. 
 
@@ -868,7 +869,7 @@ var gadDrvs = {
 <a name ="API_writeReportCfg"></a>
 <br />
 ********************************************
-### writeReportCfg(permAddr, auxId, attrName, cfg, callback)
+### writeReportCfg(permAddr, auxId, attrName, cfg, callback) - _Implementer provides_
 
 Write the report configuration to a gadget on the remote device. This driver is optional. 
 
@@ -905,7 +906,7 @@ var gadDrvs = {
 
 <a name="API_registerNetDrivers"></a>
 ********************************************
-### .registerNetDrivers(netDrvs)
+### .registerNetDrivers(netDrvs) - _Implementer calls_
 Register network drivers to the netcore.  
   
 **Arguments:**  
@@ -944,7 +945,7 @@ nc.registerNetDrivers(netDrvs);
 
 ********************************************
 <a name="API_registerDevDrivers"></a>
-### .registerDevDrivers(devDrvs)
+### .registerDevDrivers(devDrvs) - _Implementer calls_
 Register device drivers to the netcore.  
   
 **Arguments:**  
@@ -975,7 +976,7 @@ nc.registerDevDrivers(devDrvs);
 
 ********************************************
 <a name="API_registerGadDrivers"></a>
-### .registerGadDrivers(gadDrvs)
+### .registerGadDrivers(gadDrvs) - _Implementer calls_
 Register gadget drivers to the netcore.  
   
 **Arguments:**  
@@ -1010,7 +1011,7 @@ nc.registerDevDrivers(gadDrvs);
 
 ********************************************
 <a name="API_commitReady"></a>
-### .commitReady()
+### .commitReady() - _Implementer calls_
 Commit ready to tell the netcore that the network controller is ready. Everytime the netcore starts, reboots, or resset, it must call `nc.commitReady()` to let the netcore know.  
   
 **Arguments:**  
@@ -1029,7 +1030,7 @@ nc.commitReady();
 
 ********************************************
 <a name="API_commitDevNetChanging"></a>
-### .commitDevNetChanging(permAddr, changes)
+### .commitDevNetChanging(permAddr, changes) - _Implementer calls_
 Commit the network status when a device changes its status.  
   
 **Arguments:**  
@@ -1048,7 +1049,7 @@ nc.commitDevNetChanging('0x0123456789', { status: 'online' });
 
 ********************************************
 <a name="API_commitDevIncoming"></a>
-### .commitDevIncoming(permAddr, rawDev)
+### .commitDevIncoming(permAddr, rawDev) - _Implementer calls_
 Commit a device incoming message to netcore when a device comes in.  
   
 **Arguments:**  
@@ -1067,7 +1068,7 @@ nc.commitDevIncoming('0x0123456789', rawDev);
 
 ********************************************
 <a name="API_commitDevLeaving"></a>
-### .commitDevLeaving(permAddr)
+### .commitDevLeaving(permAddr) - _Implementer calls_
 Commit a device leaving message to netcore when a device leave from the network.  
   
 **Arguments:**  
@@ -1086,7 +1087,7 @@ nc.commitDevLeaving('0x0123456789');
 
 ********************************************
 <a name="API_commitGadIncoming"></a>
-### .commitGadIncoming(permAddr, auxId, rawGad)
+### .commitGadIncoming(permAddr, auxId, rawGad) - _Implementer calls_
 Commit a gadget incoming message to netcore when a gadget comes in.  
   
 **Arguments:**  
@@ -1105,7 +1106,7 @@ nc.commitGadIncoming('0x0123456789', 'temperature/0', rawGad);
 
 ********************************************
 <a name="API_commitDevReporting"></a>
-### .commitDevReporting(permAddr, devAttrs)
+### .commitDevReporting(permAddr, devAttrs) - _Implementer calls_
 Commit a device reporting message to netcore when a device reports its attribtue(s).  
   
 **Arguments:**  
@@ -1124,7 +1125,7 @@ nc.commitDevReporting('0x0123456789', { manufacturer: 'xxx' });
 
 ********************************************
 <a name="API_commitGadReporting"></a>
-### .commitGadReporting(permAddr, auxId, gadAttrs)
+### .commitGadReporting(permAddr, auxId, gadAttrs) - _Implementer calls_
 Commit a gadget reporting message to netcore when a gadget reports its attribtue(s).  
   
 **Arguments:**  
@@ -1143,7 +1144,7 @@ nc.commitGadReporting('0x0123456789', 'temperature/0', { sensorValue: 27.8 });
 
 ********************************************
 <a name="API_dangerouslyCommitGadReporting"></a>
-### .dangerouslyCommitGadReporting(permAddr, auxId, gadAttrs)
+### .dangerouslyCommitGadReporting(permAddr, auxId, gadAttrs) - _Implementer calls_
 Dangerously commit a gadget reporting message to netcore when a gadget reports its attribtue(s). This will restructure the attrs data in the gadget instance. Use this API when you do know what you are doing.  
   
 **Arguments:**  
