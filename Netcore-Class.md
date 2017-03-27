@@ -1,6 +1,7 @@
-# Netcore Class
-The Netcore Class provides methods for network management.  
-
+The Netcore Class is the abstraction for a network controller which provides methods for network management. The following table list the description for each method.  
+  
+</br>
+  
 | API                                     | Description                                                                               |
 |-----------------------------------------|-------------------------------------------------------------------------------------------|
 | [getName()](#API_getName)               | Get netcore name.                                                                         |
@@ -24,6 +25,8 @@ The Netcore Class provides methods for network management.
 | [getBlacklist()](#API_getBlacklist)     | Get the blacklist of banned devices. This method returns an array of permanent addresses. |
 | [clearBlacklist()](#API_clearBlacklist) | Clear the blacklist. This will simply unban all banned devices.                           |
 | [isBlacklisted()](#API_isBlacklisted)   | To see if a device is banned.                                                             |
+
+</br>
 
 * API for Netcore Implementers
     * Please refer to [How to create your own netcore](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreBuild.md)
@@ -168,12 +171,12 @@ Dump information about this netcore.
 
 * (_Object_): A data object to describe information about this netcore. The following table shows the properties of netcore information object.
 
-| Property  | Type    | Description                                             |
-|-----------|---------|---------------------------------------------------------|
-| name      | String  | Netocre name.                                           |
-| enabled   | Boolean | Tells if this device is enabled.                        |
-| protocol  | Object  | Information of the used protocol.                       |
-| startTime | Number  | Device joined time, which is an UNIX(POSIX) time in ms. |
+| Property  | Type    | Description                                                 |
+|-----------|---------|-------------------------------------------------------------|
+| name      | String  | Netocre name.                                               |
+| enabled   | Boolean | Tells if this device is enabled.                            |
+| protocol  | Object  | Information of the used protocol.                           |
+| startTime | Number  | Device joined time, which is an UNIX(POSIX) time in second. |
 
 **Examples:**  
   
@@ -188,18 +191,15 @@ nc.dump();
         phy: 'ieee802.15.1',
         nwk: 'ble'
     },
-    startTime: 12345678
+    startTime: 1490580460
 }
 */
 ```
-
-</br>
-********************************************
-## Network Management
-
+  
 <a name="API_start"></a>
+********************************************
 ### .start([callback])
-Start the netcore. This is different from `enable()` which turns transportation on. `start()` is highly depending on the low-layer driver of the network contoller.  
+Start the netcore. This is different from `enable()`, `enable()` is used to turn the transportation on. `start()` is highly depending on the low-layer driver of the network contoller, and is used to start the physical controller that establishes a network.  
 
 **Arguments:**  
 
@@ -224,7 +224,7 @@ nc.start(function (err) {
 <br />
 ********************************************
 ### .stop([callback])
-Stop the netcore. This is different from `disable()` which turns transportation off. `stop()` is highly depending on the low-layer driver of the network contoller.  
+Stop the netcore. This is different from `disable()`, `disable()` is used to turn the transportation off. `stop()` is highly depending on the low-layer driver of the network contoller, and is used to stop the physical controller.  
   
 **Arguments:**  
 
@@ -284,7 +284,7 @@ Let the netcore allow devices to join its network.
 **Arguments:**  
 
 1. `duration` (_Number_): Duration in seconds for the netcore to allow devices to join the network. Set it to `0` can immediately close the admission.  
-2. `callback` (_Function_):  `function (err, timeLeft) {}`. Get called when netcore starts/stops to permit joining, where `timeLeft` is a number that indicates time left for device joining in seconds, e.g., 180.  
+2. `callback` (_Function_):  `function (err, timeLeft) {}`. Get called when netcore starts/stops permitting device joining, where `timeLeft` is a number that indicates time left for device joining in seconds, e.g., 180.  
 
 **Returns:**  
 
@@ -308,7 +308,7 @@ nc.permitJoin(0, function (err, timeLeft) {
 <br />
 ********************************************
 ### .remove(permAddr[, callback])
-Remove a remote device from the network.  
+Remove a device from the network.  
   
 **Arguments:**  
 
@@ -404,7 +404,7 @@ nc.ping('00:0c:29:ff:ed:7c', function (err, time) {
 <br />
 ********************************************
 ### .maintain([callback])
-Maintain all remote devices of the netcore. This will refresh devices information by rediscovering the remote devices.
+Maintain all devices of the netcore. This will refresh devices information by re-discovering the remote devices.
 
 **Arguments:** 
 
@@ -526,7 +526,7 @@ To see if a device is banned.
   
 **Arguments:**  
 
-1. `permAddr` (_String_): Permanent address of the device to check for.  
+1. `permAddr` (_String_): Permanent address of the device to look for.  
 
 **Returns:**  
 
