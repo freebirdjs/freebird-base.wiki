@@ -7,7 +7,7 @@ This document introduces things that you should know about how to create your ow
 
 Netcore is a network controller which equips with implementation of freebird-defined methods to accomplish operations of network transportation and management.  
 
-### The implementer should provide the implemention of the following methods on a **netcore**:
+### netcore drivers that implementer should provide :
 
 | API                               | Mandatory | Description                                                       |
 |-----------------------------------|-----------|-------------------------------------------------------------------|
@@ -22,7 +22,7 @@ Netcore is a network controller which equips with implementation of freebird-def
 | [unban()](#API_unban)             | Optional  | Unban a device.                                                   |
 | [ping()](#API_ping)               | Required  | Ping a remote device.                                             |
 
-### The implementer should provide the implemention of the following methods on a **device**:
+### device drivers that implementer should provide :
 
 | API                         | Mandatory | Description                                           |
 |-----------------------------|-----------|-------------------------------------------------------|
@@ -31,7 +31,7 @@ Netcore is a network controller which equips with implementation of freebird-def
 | [identify()](#API_identify) | Optional  | Identify a device in the network.                     |
 
 
-### The implementer should provide the implemention of the following methods on a **device**:
+### gadget drivers that implementer should provide :
 
 | API                                     | Mandatory | Description                                                      |
 |-----------------------------------------|-----------|------------------------------------------------------------------|
@@ -40,6 +40,7 @@ Netcore is a network controller which equips with implementation of freebird-def
 | [exec()](#API_exec)                     | Optional  | Remotely invoke the procedure on this gadget.                    |
 | [readReportCfg()](#API_readReportCfg)   | Optional  | Get the report settings from the gadget.                         |
 | [writeReportCfg()](#API_writeReportCfg) | Optional  | Write the report configuration to a gadget on the remote device. |
+
 
 
 
