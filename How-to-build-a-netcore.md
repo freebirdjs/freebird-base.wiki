@@ -899,14 +899,13 @@ var gadDrvs = {
 ```
 
 <br />
-********************************************
-<br />
-##  Implementer calls
-### Netcore
+
 
 <a name="API_registerNetDrivers"></a>
 ********************************************
-### .registerNetDrivers(netDrvs) - _Implementer calls_
+### .registerNetDrivers(netDrvs)
+
+**<< _Implementer calls to_ >>**  
 Register network drivers to the netcore.  
   
 **Arguments:**  
@@ -945,7 +944,9 @@ nc.registerNetDrivers(netDrvs);
 
 ********************************************
 <a name="API_registerDevDrivers"></a>
-### .registerDevDrivers(devDrvs) - _Implementer calls_
+### .registerDevDrivers(devDrvs)
+
+**<< _Implementer calls to_ >>**  
 Register device drivers to the netcore.  
   
 **Arguments:**  
@@ -976,7 +977,9 @@ nc.registerDevDrivers(devDrvs);
 
 ********************************************
 <a name="API_registerGadDrivers"></a>
-### .registerGadDrivers(gadDrvs) - _Implementer calls_
+### .registerGadDrivers(gadDrvs)
+
+**<< _Implementer calls to_ >>**  
 Register gadget drivers to the netcore.  
   
 **Arguments:**  
@@ -1011,7 +1014,9 @@ nc.registerDevDrivers(gadDrvs);
 
 ********************************************
 <a name="API_commitReady"></a>
-### .commitReady() - _Implementer calls_
+### .commitReady()
+
+**<< _Implementer calls to_ >>**  
 Commit ready to tell the netcore that the network controller is ready. Everytime the netcore starts, reboots, or resset, it must call `nc.commitReady()` to let the netcore know.  
   
 **Arguments:**  
@@ -1030,7 +1035,9 @@ nc.commitReady();
 
 ********************************************
 <a name="API_commitDevNetChanging"></a>
-### .commitDevNetChanging(permAddr, changes) - _Implementer calls_
+### .commitDevNetChanging(permAddr, changes)
+
+**<< _Implementer calls to_ >>**  
 Commit the network status when a device changes its status.  
   
 **Arguments:**  
@@ -1049,7 +1056,9 @@ nc.commitDevNetChanging('0x0123456789', { status: 'online' });
 
 ********************************************
 <a name="API_commitDevIncoming"></a>
-### .commitDevIncoming(permAddr, rawDev) - _Implementer calls_
+### .commitDevIncoming(permAddr, rawDev)
+
+**<< _Implementer calls to_ >>**  
 Commit a device incoming message to netcore when a device comes in.  
   
 **Arguments:**  
@@ -1068,7 +1077,9 @@ nc.commitDevIncoming('0x0123456789', rawDev);
 
 ********************************************
 <a name="API_commitDevLeaving"></a>
-### .commitDevLeaving(permAddr) - _Implementer calls_
+### .commitDevLeaving(permAddr)
+
+**<< _Implementer calls to_ >>**  
 Commit a device leaving message to netcore when a device leave from the network.  
   
 **Arguments:**  
@@ -1087,7 +1098,9 @@ nc.commitDevLeaving('0x0123456789');
 
 ********************************************
 <a name="API_commitGadIncoming"></a>
-### .commitGadIncoming(permAddr, auxId, rawGad) - _Implementer calls_
+### .commitGadIncoming(permAddr, auxId, rawGad)
+
+**<< _Implementer calls to_ >>**  
 Commit a gadget incoming message to netcore when a gadget comes in.  
   
 **Arguments:**  
@@ -1106,7 +1119,9 @@ nc.commitGadIncoming('0x0123456789', 'temperature/0', rawGad);
 
 ********************************************
 <a name="API_commitDevReporting"></a>
-### .commitDevReporting(permAddr, devAttrs) - _Implementer calls_
+### .commitDevReporting(permAddr, devAttrs)
+
+**<< _Implementer calls to_ >>**  
 Commit a device reporting message to netcore when a device reports its attribtue(s).  
   
 **Arguments:**  
@@ -1125,7 +1140,9 @@ nc.commitDevReporting('0x0123456789', { manufacturer: 'xxx' });
 
 ********************************************
 <a name="API_commitGadReporting"></a>
-### .commitGadReporting(permAddr, auxId, gadAttrs) - _Implementer calls_
+### .commitGadReporting(permAddr, auxId, gadAttrs)
+
+**<< _Implementer calls to_ >>**  
 Commit a gadget reporting message to netcore when a gadget reports its attribtue(s).  
   
 **Arguments:**  
@@ -1144,8 +1161,11 @@ nc.commitGadReporting('0x0123456789', 'temperature/0', { sensorValue: 27.8 });
 
 ********************************************
 <a name="API_dangerouslyCommitGadReporting"></a>
-### .dangerouslyCommitGadReporting(permAddr, auxId, gadAttrs) - _Implementer calls_
+### .dangerouslyCommitGadReporting(permAddr, auxId, gadAttrs)  
+
+**<< _Implementer calls to_ >>**  
 Dangerously commit a gadget reporting message to netcore when a gadget reports its attribtue(s). This will restructure the attrs data in the gadget instance. Use this API when you do know what you are doing.  
+
   
 **Arguments:**  
 
