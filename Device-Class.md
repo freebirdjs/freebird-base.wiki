@@ -1,6 +1,8 @@
 The Device Class defines a device which can have many gadgets(applications) on it. A device is a real machine-node in the network, such as a CC2530 ZigBee SoC, a CC2540 BLE SoC, a ESP8266 WiFi SoC, and a MT7688 WiFi module. This document will show you what methods does a device have.  
+  
+### Find a device managed by the freebird
 
-To get a device registered to freebird, use `freebird.findById()` or `freebird.findByNet()`.
+To find a device that has been registered to the freebird, one can use `freebird.findById()` or `freebird.findByNet()`.  
 
 ```js
 var dev1 = freebird.findById('device', 26);
@@ -15,26 +17,37 @@ if (dev2)
 
 <br />
 
-* Basic Methods
-    - [isEnabled()](#API_isEnabled)
-    - [isRegistered()](#API_isRegistered)
-    - [enable()](#API_enable)
-    - [disable()](#API_disable)
-    - [resetTraffic()](#API_resetTraffic)
-    - [dump()](#API_dump)
-* Getter and Setter
-    - [get()](#API_get)
-    - [set()](#API_set)
-* Remote Operations
-    - [read()](#API_read)
-    - [write()](#API_write)
-    - [identify()](#API_identify)
-    - [ping()](#API_ping)
-    - [maintain()](#API_maintain)
-* Data Formats
-    - [netInfoObj](#Dev_net)
-    - [devPropsObj](#Dev_props)
-    - [devAttrsObj](#Dev_attrs)
+The following table list the description for each method on a device instance.  
+
+| API                                     | Description                                                                                    |
+|-----------------------------------------|------------------------------------------------------------------------------------------------|
+| [isEnabled()](#API_isEnabled)           | Checks if this device is enabled.                                                              |
+| [isRegistered()](#API_isRegistered)     | Checks if this device has been registered to freebird.                                         |
+| [enable()](#API_enable)                 | Enable this device. Transportation is active when device is enabled.                           |
+| [disable()](#API_disable)               | Disable this device. Any transportation will be inactivated if device is disabled.             |
+| [resetTraffic()](#API_resetTraffic)     | Reset traffic record of the device.                                                            |
+| [dump()](#API_dump)                     | Dump the information of this device.                                                           |
+| [get()](#API_get)                       | Getter to get the required information.                                                        |
+| [set()](#API_set)                       | Setter to set a value to the device. This method is mostly called by the netcore implementers. |
+| [read()](#API_read)                     | Read device attribute from the remote device.                                                  |
+| [write()](#API_write)                   | Remotely write a value to an attribute on this device.                                         |
+| [identify()](#API_identify)             | Identify this device. (Remote device may not implement this feature)                           |
+| [ping()](#API_ping)                     | Ping this remote device.                                                                       |
+| [maintain()](#API_maintain)             | Refresh the status and attributes from the remote device (include gagdtes).                    |
+
+  
+<br />
+  
+
+The following table list the description for each data object used on a device instance.  
+
+| Data Format               | Description                             |
+|---------------------------|-----------------------------------------|
+| [netInfoObj](#Dev_net)    | Network information.                    |
+| [devAttrsObj](#Dev_attrs) | Attributes of the remote device.        |
+| [devPropsObj](#Dev_props) | User-defined properties on this device. |
+
+<br />
 
 ********************************************
 ## Basic Methods
