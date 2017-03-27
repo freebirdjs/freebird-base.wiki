@@ -417,14 +417,14 @@ nc._cookRawGad = function (gad, rawGad, done) {
 <a name ="API_start"></a>
 <br />
 ********************************************
-### start(callback)
+### start(done)
 
 **<< _Implementer provides for the users to_ >>**  
 Start low-level controller.
 
 **Arguments:**  
 
-1. `callback` (_Function_): `function (err) {}`.  
+1. `done` (_Function_): `function (err) {}`.  
 
 **Returns:**  
 
@@ -434,10 +434,10 @@ Start low-level controller.
   
 ```js
 var netDrvs = {
-    start: function (callback) {
+    start: function (done) {
         // your implementation
 
-        callback(null);  // call at the end
+        done(null);  // call at the end
     },
     ...
 };
@@ -446,14 +446,14 @@ var netDrvs = {
 <a name ="API_stop"></a>
 <br />
 ********************************************
-### stop(callback)
+### stop(done)
 
 **<< _Implementer provides for the users to_ >>**  
 Stop low-level controller.
 
 **Arguments:**  
 
-1. `callback` (_Function_): `function (err) {}`.  
+1. `done` (_Function_): `function (err) {}`.  
 
 **Returns:**  
 
@@ -463,10 +463,10 @@ Stop low-level controller.
   
 ```js
 var netDrvs = {
-    stop: function (callback) {
+    stop: function (done) {
         // your implementation
 
-        callback(null);  // call at the end
+        done(null);  // call at the end
     },
     ...
 };
@@ -475,7 +475,7 @@ var netDrvs = {
 <a name ="API_reset"></a>
 <br />
 ********************************************
-### reset(mode, callback)
+### reset(mode, done)
 
 **<< _Implementer provides for the users to_ >>**  
 Reset low-level controller.
@@ -483,7 +483,7 @@ Reset low-level controller.
 **Arguments:**  
 
 1. `mode` (_Number_): `0` for a soft reset and `1` for a hard reset. It will perform the soft reset if `mode` is not given.
-2. `callback` (_Function_): `function (err) {}`.  
+2. `done` (_Function_): `function (err) {}`.  
 
 **Returns:**  
 
@@ -493,10 +493,10 @@ Reset low-level controller.
   
 ```js
 var netDrvs = {
-    reset: function (mode, callback) {
+    reset: function (mode, done) {
         // your implementation
 
-        callback(null);  // call at the end
+        done(null);  // call at the end
     },
     ...
 };
@@ -505,7 +505,7 @@ var netDrvs = {
 <a name ="API_permitJoin"></a>
 <br />
 ********************************************
-### permitJoin(duration, callback)
+### permitJoin(duration, done)
 
 **<< _Implementer provides for the users to_ >>**  
 Let low-level controller allow devices to join its network. 
@@ -513,7 +513,7 @@ Let low-level controller allow devices to join its network.
 **Arguments:**  
 
 1. `duration` (_Number_): Duration in seconds for the netcore to allow devices to join the network. Set it to `0` can immediately close the admission.
-2. `callback` (_Function_): `function (err, timeLeft) {}`. `timeLeft` (_Number_) is a number that indicates time left for device joining in seconds. 
+2. `done` (_Function_): `function (err, timeLeft) {}`. `timeLeft` (_Number_) is a number that indicates time left for device joining in seconds. 
 
 **Returns:**  
 
@@ -523,10 +523,10 @@ Let low-level controller allow devices to join its network.
   
 ```js
 var netDrvs = {
-    permitJoin: function (duration, callback) {
+    permitJoin: function (duration, done) {
         // your implementation
 
-        callback(null, timeLeft);  // call at the end
+        done(null, timeLeft);  // call at the end
     },
     ...
 };
@@ -535,7 +535,7 @@ var netDrvs = {
 <a name ="API_remove"></a>
 <br />
 ********************************************
-### remove(permAddr, callback)
+### remove(permAddr, done)
 
 **<< _Implementer provides for the users to_ >>**  
 Remove a remote device from the network.
@@ -543,7 +543,7 @@ Remove a remote device from the network.
 **Arguments:**  
 
 1. `permAddr` (_String_): Device permanent address.
-2. `callback` (_Function_): `function (err, permAddr) {}`. `permAddr` (_String_) is the permananet address of that device.  
+2. `done` (_Function_): `function (err, permAddr) {}`. `permAddr` (_String_) is the permananet address of that device.  
 
 **Returns:**  
 
@@ -553,10 +553,10 @@ Remove a remote device from the network.
   
 ```js
 var netDrvs = {
-    remove: function (permAddr, callback) {
+    remove: function (permAddr, done) {
         // your implementation
 
-        callback(null, permAddr);  // call at the end
+        done(null, permAddr);  // call at the end
     },
     ...
 };
@@ -565,7 +565,7 @@ var netDrvs = {
 <a name ="API_ban"></a>
 <br />
 ********************************************
-### ban(permAddr, callback)
+### ban(permAddr, done)
 
 **<< _Implementer provides for the users to_ >>**  
 Ban a device from the network. This driver is optional. 
@@ -573,7 +573,7 @@ Ban a device from the network. This driver is optional.
 **Arguments:**  
 
 1. `permAddr` (_String_): Device permanent address.
-2. `callback` (_Function_): `function (err, permAddr) {}`. `permAddr` (_String_) is the permananet address of that device.
+2. `done` (_Function_): `function (err, permAddr) {}`. `permAddr` (_String_) is the permananet address of that device.
 
 **Returns:**  
 
@@ -583,10 +583,10 @@ Ban a device from the network. This driver is optional.
   
 ```js
 var netDrvs = {
-    ban: function (permAddr, callback) {
+    ban: function (permAddr, done) {
         // your implementation
 
-        callback(null, permAddr);  // call at the end
+        done(null, permAddr);  // call at the end
     },
     ...
 };
@@ -595,7 +595,7 @@ var netDrvs = {
 <a name ="API_unban"></a>
 <br />
 ********************************************
-### unban(permAddr, callback)
+### unban(permAddr, done)
 
 **<< _Implementer provides for the users to_ >>**  
 Unban a device. This driver is optional. 
@@ -603,7 +603,7 @@ Unban a device. This driver is optional.
 **Arguments:**  
 
 1. `permAddr` (_String_): Device permanent address.
-2. `callback` (_Function_): `function (err, permAddr) {}`. `permAddr` (_String_) is the permananet address of that device.   
+2. `done` (_Function_): `function (err, permAddr) {}`. `permAddr` (_String_) is the permananet address of that device.   
 
 **Returns:**  
 
@@ -613,10 +613,10 @@ Unban a device. This driver is optional.
   
 ```js
 var netDrvs = {
-    unban: function (permAddr, callback) {
+    unban: function (permAddr, done) {
         // your implementation
 
-        callback(null, permAddr);  // call at the end
+        done(null, permAddr);  // call at the end
     },
     ...
 };
@@ -625,7 +625,7 @@ var netDrvs = {
 <a name ="API_ping"></a>
 <br />
 ********************************************
-### ping(permAddr, callback)
+### ping(permAddr, done)
 
 **<< _Implementer provides for the users to_ >>**  
 Ping a remote device.  
@@ -633,7 +633,7 @@ Ping a remote device.
 **Arguments:**  
 
 1. `permAddr` (_String_): Device permanent address.
-2. `callback` (_Function_): `function (err, time) {}`. `time` (_Number_) is the round-trip time in milliseconds, e.g., 16.  
+2. `done` (_Function_): `function (err, time) {}`. `time` (_Number_) is the round-trip time in milliseconds, e.g., 16.  
 
 **Returns:**  
 
@@ -643,10 +643,10 @@ Ping a remote device.
   
 ```js
 var netDrvs = {
-    ping: function (permAddr, callback) {
+    ping: function (permAddr, done) {
         // your implementation
 
-        callback(null, time);  // call at the end
+        done(null, time);  // call at the end
     },
     ...
 };
@@ -659,7 +659,7 @@ var netDrvs = {
 
 <a name ="API_read"></a>
 ********************************************
-### read(permAddr, attrName, callback)
+### read(permAddr, attrName, done)
 
 **<< _Implementer provides for the users to_ >>**  
 Read device attribute from the remote device.
@@ -668,7 +668,7 @@ Read device attribute from the remote device.
 
 1. `permAddr` (_String_): Device permanent address.
 2. `attrName` (_String_): Attribute name. 
-3. `callback` (_Function_): `function (err, val) {}`. `val` (_Depends_) is the attribute value.  
+3. `done` (_Function_): `function (err, val) {}`. `val` (_Depends_) is the attribute value.  
 
 **Returns:**  
 
@@ -678,10 +678,10 @@ Read device attribute from the remote device.
   
 ```js
 var devDrvs = {
-    read: function (permAddr, attrName, callback) {
+    read: function (permAddr, attrName, done) {
         // your implementation
 
-        callback(null, data);  // call at the end
+        done(null, data);  // call at the end
     },
     ...
 };
@@ -690,7 +690,7 @@ var devDrvs = {
 <a name ="API_write"></a>
 <br />
 ********************************************
-### write(permAddr, attrName, val, callback)
+### write(permAddr, attrName, val, done)
 
 **<< _Implementer provides for the users to_ >>**  
 Remotely write a value to an attribute on the device.
@@ -700,7 +700,7 @@ Remotely write a value to an attribute on the device.
 1. `permAddr` (_String_): Device permanent address.
 2. `attrName` (_String_): Attribute name.  
 3. `val` (_Depends_): Attribute value to write to the device.  
-4. `callback` (_Function_): `function (err[, val]) {}`. `val` (_Depends_) is the written value. 
+4. `done` (_Function_): `function (err[, val]) {}`. `val` (_Depends_) is the written value. 
 **Returns:**  
 
 * _none_  
@@ -709,10 +709,10 @@ Remotely write a value to an attribute on the device.
   
 ```js
 var devDrvs = {
-    write: function (permAddr, attrName, val, callback) {
+    write: function (permAddr, attrName, val, done) {
         // your implementation
 
-        callback(null[, data]);  // call at the end
+        done(null[, data]);  // call at the end
     },
     ...
 };
@@ -721,7 +721,7 @@ var devDrvs = {
 <a name ="API_identify"></a>
 <br />
 ********************************************
-### identify(permAddr, callback)
+### identify(permAddr, done)
 
 **<< _Implementer provides for the users to_ >>**  
 Identify a device in the network. If remote device does not implement this feature, it would be inapplicable.
@@ -729,7 +729,7 @@ Identify a device in the network. If remote device does not implement this featu
 **Arguments:**  
 
 1. `permAddr` (_String_): Device permanent address.
-2. `callback` (_Function_): `function (err, permAddr) {}`. `permAddr` (_String_) is the permanent address which device to be identified.  
+2. `done` (_Function_): `function (err, permAddr) {}`. `permAddr` (_String_) is the permanent address which device to be identified.  
 
 **Returns:**  
 
@@ -739,10 +739,10 @@ Identify a device in the network. If remote device does not implement this featu
   
 ```js
 var devDrvs = {
-    identify: function (permAddr, callback) {
+    identify: function (permAddr, done) {
         // your implementation
 
-        callback(null, permAddr);  // call at the end
+        done(null, permAddr);  // call at the end
     },
     ...
 };
@@ -755,7 +755,7 @@ var devDrvs = {
 
 <a name ="API_read"></a>
 ********************************************
-### read(permAddr, auxId, attrName, callback)
+### read(permAddr, auxId, attrName, done)
 
 **<< _Implementer provides for the users to_ >>**  
 Read an attribute from a gadget on the remote device.
@@ -765,7 +765,7 @@ Read an attribute from a gadget on the remote device.
 1. `permAddr` (_String_): Device permanent address.
 2. `auxId` (_String_ | _Number_): Auxiliary id to identify a gadget on the device.
 3. `attrName` (_String_): Attribute name.  
-4. `callback` (_Function_): `function (err, val) {}`. `val` (_Depends_) is the attribute value.  
+4. `done` (_Function_): `function (err, val) {}`. `val` (_Depends_) is the attribute value.  
 
 **Returns:**  
 
@@ -775,10 +775,10 @@ Read an attribute from a gadget on the remote device.
   
 ```js
 var gadDrvs = {
-    read: function (permAddr, auxId, attrName, callback) {
+    read: function (permAddr, auxId, attrName, done) {
         // your implementation
 
-        callback(null, data);  // call at the end
+        done(null, data);  // call at the end
     },
     ...
 };
@@ -787,7 +787,7 @@ var gadDrvs = {
 <a name ="API_write"></a>
 <br />
 ********************************************
-### write(permAddr, auxId, attrName, val, callback)
+### write(permAddr, auxId, attrName, val, done)
 
 **<< _Implementer provides for the users to_ >>**  
 Remotely write the value to an attribute on the gadget.
@@ -798,7 +798,7 @@ Remotely write the value to an attribute on the gadget.
 2. `auxId` (_String_ | _Number_): Auxiliary id to identify a gadget on the device.
 3. `attrName` (_String_): Attribute name.  
 4. `val` (_Depends_): Attribute value to write to the gadget.
-5. `callback` (_Function_): `function (err[, val]) {}`. `val` (_Depends_) is the written value. 
+5. `done` (_Function_): `function (err[, val]) {}`. `val` (_Depends_) is the written value. 
 
 **Returns:**  
 
@@ -808,10 +808,10 @@ Remotely write the value to an attribute on the gadget.
   
 ```js
 var gadDrvs = {
-    write: function (permAddr, auxId, attrName, val, callback) {
+    write: function (permAddr, auxId, attrName, val, done) {
         // your implementation
 
-        callback(null[, data]);  // call at the end
+        done(null[, data]);  // call at the end
     },
     ...
 };
@@ -820,7 +820,7 @@ var gadDrvs = {
 <a name ="API_exec"></a>
 <br />
 ********************************************
-### exec(permAddr, auxId, attrName, args, callback)
+### exec(permAddr, auxId, attrName, args, done)
 
 **<< _Implementer provides for the users to_ >>**  
 Remotely invoke the procedure on this gadget. This driver is optional. 
@@ -831,7 +831,7 @@ Remotely invoke the procedure on this gadget. This driver is optional.
 2. `auxId` (_String_ | _Number_): Auxiliary id to identify a gadget on the device.
 3. `attrName` (_String_): Attribute name.  
 4. `args` (_Array_): Arguments to invoke with.
-5. `callback` (_Function_): `function (err, result) {}`. `result` (_Depends_) is the data returned by the procedure. 
+5. `done` (_Function_): `function (err, result) {}`. `result` (_Depends_) is the data returned by the procedure. 
 
 **Returns:**  
 
@@ -841,10 +841,10 @@ Remotely invoke the procedure on this gadget. This driver is optional.
   
 ```js
 var gadDrvs = {
-    exec: function (permAddr, auxId, attrName, args, callback) {
+    exec: function (permAddr, auxId, attrName, args, done) {
         // your implementation
 
-        callback(null, result);  // call at the end
+        done(null, result);  // call at the end
     },
     ...
 };
@@ -853,7 +853,7 @@ var gadDrvs = {
 <a name ="API_readReportCfg"></a>
 <br />
 ********************************************
-### readReportCfg(permAddr, auxId, attrName, callback)
+### readReportCfg(permAddr, auxId, attrName, done)
 
 **<< _Implementer provides for the users to_ >>**  
 Remotely get the report settings from the gadget. This driver is optional. 
@@ -863,7 +863,7 @@ Remotely get the report settings from the gadget. This driver is optional.
 1. `permAddr` (_String_): Device permanent address.
 2. `auxId` (_String_ | _Number_): Auxiliary id to identify a gadget on the device.  
 3. `attrName` (_String_): Name of which attribute you'd like to read its reporting configuration.  
-4. `callback` (_Function_): `function (err, cfg) {}`. `cfg` (_Object_) is the attribute settings object。
+4. `done` (_Function_): `function (err, cfg) {}`. `cfg` (_Object_) is the attribute settings object。
 
 **Returns:**  
 
@@ -873,10 +873,10 @@ Remotely get the report settings from the gadget. This driver is optional.
   
 ```js
 var gadDrvs = {
-    readReportCfg: function (permAddr, auxId, attrName, callback) {
+    readReportCfg: function (permAddr, auxId, attrName, done) {
         // your implementation
 
-        callback(null, cfg);  // call at the end
+        done(null, cfg);  // call at the end
     },
     ...
 };
@@ -885,7 +885,7 @@ var gadDrvs = {
 <a name ="API_writeReportCfg"></a>
 <br />
 ********************************************
-### writeReportCfg(permAddr, auxId, attrName, cfg, callback) - _Implementer provides_
+### writeReportCfg(permAddr, auxId, attrName, cfg, done) - _Implementer provides_
 
 **<< _Implementer provides for the users to_ >>**  
 Write the report configuration to a gadget on the remote device. This driver is optional. 
@@ -896,7 +896,7 @@ Write the report configuration to a gadget on the remote device. This driver is 
 2. `auxId` (_String_ | _Number_): Auxiliary id to identify a gadget on the device.  
 3. `attrName` (_String_): Name of which attribute you'd like to set its reporting behavior.
 4. `cfg` (_Object_): Report configuration.
-5. `callback` (_Function_): `function (err, result) {}`. `result` (_Boolean_) show if the reporting configuration is written. 
+5. `done` (_Function_): `function (err, result) {}`. `result` (_Boolean_) show if the reporting configuration is written. 
 
 **Returns:**  
 
@@ -906,10 +906,10 @@ Write the report configuration to a gadget on the remote device. This driver is 
   
 ```js
 var gadDrvs = {
-    writeReportCfg: function (permAddr, auxId, attrName, cfg, callback) {
+    writeReportCfg: function (permAddr, auxId, attrName, cfg, done) {
         // your implementation
 
-        callback(null, result);  // call at the end
+        done(null, result);  // call at the end
     },
     ...
 };
