@@ -340,9 +340,9 @@ var nc = fbBase.createNetcore('freebird-netcore-ble', controller, {
 
 <a name ="API__cookRawDev"></a>
 ********************************************
-### _cookRawDev(dev, rawDev, done) - _Implementer provides_
-* Implementer provides
+### _cookRawDev(dev, rawDev, done)
 
+**<< _Implementer provides for the freebird to_ >>**  
 According to the low-level device data object `rawDev`, use `dev.set('net')` and `dev.set('attrs')` to fill the [**Device  Instance Data**](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreBuild_cht.md#Info_Dev). At the end, call `done(err, dev)` return to netcore。  
 
 **Arguments:**  
@@ -380,8 +380,9 @@ nc._cookRawDev = function (dev, rawDev, done) {
 <a name ="API__cookRawGad"></a>
 <br />
 ********************************************
-### _cookRawGad(gad, rawGad, done) - _Implementer provides_
+### _cookRawGad(gad, rawGad, done)
 
+**<< _Implementer provides for the freebird to_ >>**  
 According to the low-level gadget data object `rawGad`, Use `gad.set('panel')` and `gad.set('attrs')` to fill the [**Gadget Instance Data**](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreBuild_cht.md#Info_Gad). At the end, call `done(err, gad)` return to netcore。  
 
 **Arguments:**  
@@ -416,8 +417,9 @@ nc._cookRawGad = function (gad, rawGad, done) {
 <a name ="API_start"></a>
 <br />
 ********************************************
-### start(callback) - _Implementer provides_
+### start(callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Start low-level controller.
 
 **Arguments:**  
@@ -444,8 +446,9 @@ var netDrvs = {
 <a name ="API_stop"></a>
 <br />
 ********************************************
-### stop(callback) - _Implementer provides_
+### stop(callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Stop low-level controller.
 
 **Arguments:**  
@@ -472,8 +475,9 @@ var netDrvs = {
 <a name ="API_reset"></a>
 <br />
 ********************************************
-### reset(mode, callback) - _Implementer provides_
+### reset(mode, callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Reset low-level controller.
 
 **Arguments:**  
@@ -501,8 +505,9 @@ var netDrvs = {
 <a name ="API_permitJoin"></a>
 <br />
 ********************************************
-### permitJoin(duration, callback) - _Implementer provides_
+### permitJoin(duration, callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Let low-level controller allow devices to join its network. 
 
 **Arguments:**  
@@ -530,8 +535,9 @@ var netDrvs = {
 <a name ="API_remove"></a>
 <br />
 ********************************************
-### remove(permAddr, callback) - _Implementer provides_
+### remove(permAddr, callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Remove a remote device from the network.
 
 **Arguments:**  
@@ -559,8 +565,9 @@ var netDrvs = {
 <a name ="API_ban"></a>
 <br />
 ********************************************
-### ban(permAddr, callback) - _Implementer provides_
+### ban(permAddr, callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Ban a device from the network. This driver is optional. 
 
 **Arguments:**  
@@ -588,8 +595,9 @@ var netDrvs = {
 <a name ="API_unban"></a>
 <br />
 ********************************************
-### unban(permAddr, callback) - _Implementer provides_
+### unban(permAddr, callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Unban a device. This driver is optional. 
 
 **Arguments:**  
@@ -617,8 +625,9 @@ var netDrvs = {
 <a name ="API_ping"></a>
 <br />
 ********************************************
-### ping(permAddr, callback) - _Implementer provides_
+### ping(permAddr, callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Ping a remote device.  
 
 **Arguments:**  
@@ -650,8 +659,9 @@ var netDrvs = {
 
 <a name ="API_read"></a>
 ********************************************
-### read(permAddr, attrName, callback) - _Implementer provides_
+### read(permAddr, attrName, callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Read device attribute from the remote device.
 
 **Arguments:**  
@@ -680,8 +690,9 @@ var devDrvs = {
 <a name ="API_write"></a>
 <br />
 ********************************************
-### write(permAddr, attrName, val, callback) - _Implementer provides_
+### write(permAddr, attrName, val, callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Remotely write a value to an attribute on the device.
 
 **Arguments:**  
@@ -710,8 +721,9 @@ var devDrvs = {
 <a name ="API_identify"></a>
 <br />
 ********************************************
-### identify(permAddr, callback) - _Implementer provides_
+### identify(permAddr, callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Identify a device in the network. If remote device does not implement this feature, it would be inapplicable.
 
 **Arguments:**  
@@ -743,8 +755,9 @@ var devDrvs = {
 
 <a name ="API_read"></a>
 ********************************************
-### read(permAddr, auxId, attrName, callback) - _Implementer provides_
+### read(permAddr, auxId, attrName, callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Read an attribute from a gadget on the remote device.
 
 **Arguments:**  
@@ -774,8 +787,9 @@ var gadDrvs = {
 <a name ="API_write"></a>
 <br />
 ********************************************
-### write(permAddr, auxId, attrName, val, callback) - _Implementer provides_
+### write(permAddr, auxId, attrName, val, callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Remotely write the value to an attribute on the gadget.
 
 **Arguments:**  
@@ -806,8 +820,9 @@ var gadDrvs = {
 <a name ="API_exec"></a>
 <br />
 ********************************************
-### exec(permAddr, auxId, attrName, args, callback) - _Implementer provides_
+### exec(permAddr, auxId, attrName, args, callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Remotely invoke the procedure on this gadget. This driver is optional. 
 
 **Arguments:**  
@@ -838,8 +853,9 @@ var gadDrvs = {
 <a name ="API_readReportCfg"></a>
 <br />
 ********************************************
-### readReportCfg(permAddr, auxId, attrName, callback) - _Implementer provides_
+### readReportCfg(permAddr, auxId, attrName, callback)
 
+**<< _Implementer provides for the users to_ >>**  
 Remotely get the report settings from the gadget. This driver is optional. 
 
 **Arguments:**  
@@ -871,6 +887,7 @@ var gadDrvs = {
 ********************************************
 ### writeReportCfg(permAddr, auxId, attrName, cfg, callback) - _Implementer provides_
 
+**<< _Implementer provides for the users to_ >>**  
 Write the report configuration to a gadget on the remote device. This driver is optional. 
 
 **Arguments:**  
