@@ -5,11 +5,6 @@
 * [What is freebird-base?](Home#WHAT)
 * [Why Netcore, Device, and Gadget?](Home#WHY)
 
-**Basic Usage**
-
-* [[Foo]]
-* [[Bar|FAQ]]
-
 **Main Classes**
 
 * [[Netcore | Netcore Class]]
