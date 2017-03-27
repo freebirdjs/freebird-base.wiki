@@ -1,27 +1,54 @@
-The Gadget Class defines a gadget which is a single and small application, such as a temperature sensor, a light switch, and a barometer. This document will show you what methods does a gadget have.  
+The Gadget Class defines a gadget (an application), such as a temperature sensor, a light switch, and a barometer. This document will show you what methods does a gadget have.  
 
-* Basic Methods
-    - [isEnabled()](#API_isEnabled)
-    - [isRegistered()](#API_isRegistered)
-    - [enable()](#API_enable)
-    - [disable()](#API_disable)
-    - [dump()](#API_dump)
-* Getter and Setter
-    - [get()](#API_get)
-    - [set()](#API_set)
-* Remote Operations
-    - [read()](#API_read)
-    - [write()](#API_write)
-    - [exec()](#API_exec)
-    - [readReportCfg()](#API_readReportCfg)
-    - [writeReportCfg()](#API_writeReportCfg)
-* Data Formats
-    - [panelInfoObj](#Gad_panel)
-    - [gadAttrsObj](#Gad_attrs)
-    - [gadPropsObj](#Gad_props)
+<br />
 
-********************************************
-## Basic Methods
+The following table list the description for each method on a gadget instance.  
+
+| API                                     | Description                                                                                    |
+|-----------------------------------------|------------------------------------------------------------------------------------------------|
+| [isEnabled()](#API_isEnabled)           | To see if this gadget is enabled.                                                              |
+| [isRegistered()](#API_isRegistered)     | To see if this gadget is registered to freebird framework.                                     |
+| [enable()](#API_enable)                 | Enable this gadget. Transportation to this gadget is active when enabled.                      |
+| [disable()](#API_disable)               | Disable this gadget. Any transportation to this gadget will be inactivated.                    |
+| [dump()](#API_dump)                     | Dump the information of this gadget.                                                           |
+| [get()](#API_get)                       | Getter to get the information by the property `name`.                                          |
+| [set()](#API_set)                       | Setter to set data to the gadget.                                                              |
+| [read()](#API_read)                     | Read an attribute from a gadget on the remote device.                                          |
+| [write()](#API_write)                   | Remotely write the value to an attribute on this gadget.                                       |
+| [exec()](#API_exec)                     | Remotely invoke the procedure on this gadget.                                                  |
+| [readReportCfg()](#API_readReportCfg)   | Get the report settings from the gadget.                                                       |
+| [writeReportCfg()](#API_writeReportCfg) | Write the report config to a gadget on the remote device.                                      |
+
+  
+<br />
+  
+
+The following table list the description for each data object used on a gadget instance.  
+
+| Data Format                | Description                             |
+|----------------------------|-----------------------------------------|
+| [panelInfoObj](#Gad_panel) | Panel information.                      |
+| [gadAttrsObj](#Gad_attrs)  | Attributes on the remote gadget.        |
+| [gadPropsObj](#Gad_props)  | User-defined properties on this gadget. |
+
+<br />
+
+### Find a gadget managed by the freebird
+
+To find a gadget that has been registered to the freebird, one can use `freebird.findById()` or `freebird.findByNet()`.  
+
+```js
+var gad1 = freebird.findById('gadget', 120);
+var gad2 = freebird.findByNet('gadget', 'my-netcore-mqtt', '00:0c:29:ff:ed:7c', 'humidity/2');
+
+if (gad1)
+    gad1.disable();
+
+if (gad2)
+    console.log(gad2.get('id'));
+```
+
+<br />
 
 <a name="API_isEnabled"></a>
 <br />
@@ -67,7 +94,7 @@ myGadget.isRegistered();  // false
 <br />
 ********************************************
 ### .enable()
-Enable this gadget.  
+Enable this gadget. Transportation to this gadget is active when enabled.  
   
 **Arguments:**  
 
