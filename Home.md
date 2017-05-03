@@ -46,7 +46,7 @@ The last question here is _**who manages the machine network**_? Obviously, it's
 Here are the list of ready-made netcores that can be used directly with freebird.js:
 
 * [freebird-netcore-ble](https://github.com/freebirdjs/freebird-netcore-ble#3-basic-usage)
-    - Required hardware: TI CC2540 EVM, TI CC2541 USB Dongle, CSR8510 USB Dongle, Built-in BLE on PCs
+    - Required hardware: TI CC2540 EVM, TI CC2541 USB Dongle, CSR8510 USB Dongle
     - Install: `npm install freebird-netcore-ble --save`
 * [freebird-netcore-zigbee](https://github.com/freebirdjs/freebird-netcore-zigbee/wiki#3-basic-usage)
     - Required hardware: TI CC2530 EVM, TI CC2531 USB Dongle
