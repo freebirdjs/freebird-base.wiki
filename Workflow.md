@@ -8,26 +8,6 @@ This document introduces things that you should know about how to create your ow
 
 Netcore is a network controller which equips with implementation of freebird-defined methods to accomplish operations of network transportation and management.  
 
-<a name="Data_Model"></a>
-<br />
-********************************************
-## 2. Unified Device and Gadget Data Model
-
-Freebird uses two unified data models to represent the real **device** and **gadget**. The definition of a device is a communication device, such as a zigbee module. The definition of a gadget is a single and small application implemented on the device, for example, a zigbee module has two bulbs, so we will say that this package, it uses a device (zigbee module), in its There are 2 gadgets(bulb).
-
-* Device Class
-    - About the information in a device, the most important is the network information. You can use the device's method `dev.set('net', netInfoObj)` to set its network information. 
-    - Device has another additional information, such as manufacturer, hardware version, etc. You can use device's method `dev.set('attrs', devAttrsObj)` to set it. 
-    - The format of `netInfoObj` and `devAttrsObj` is listed in [section 4](#Info_Dev). 
-<br />
-
-* Gadget Class
-    - About the information in a gadget, the most important is the application information. You can use the gadget's method `gad.set('panel', panelInfoObj)` to set its basic information.
-    - The gadget must have attributes associated with its application. As for what attributes should a gadget have, it is determined by the `classId` that defined by `panelInfoObj`.
-    - `classId` should follow the 51 kinds of Objects provided by IPSO to define its name. [This document](https://github.com/PeterEB/smartobject/blob/master/docs/templates.md) of smartobject lists the supported Object Ids, which also indicates the attributes that a gadget must have. 
-    - After the developer decides the `classId`, the developer also has the responsibility to fill the gadget attribute. You can use gadget's method `gad.set('attrs', gadAttrsObj)` to fill the attributes. 
-    - The format of `panelInfoObj` and `gadAttrsObj` is listed in [section 5](#Info_Gad). 
-
 <a name="Developers"></a>
 <br />
 ********************************************
