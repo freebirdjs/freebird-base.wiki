@@ -31,11 +31,10 @@ This document shows the format of data objects you may come across when using th
 | sleepPeriod | Number  | The sleep period in seconds. This property is only valid when maySleep is `true`.                            |  
 | status      | String  | Can be `'unknown'`, `'online'`, `'offline'`, or `'sleep'`.                                                   |  
 | address     | Object  | The permanent and dynamic addresses of this device. This object is in the shape of `{ permanent, dynamic }`. |  
-| _Others_    | _Depends_ | Other network informaiton                                                                                      |  
-  
-<br />
+| _Others_    | _Depends_ | Other network information                                                                                      |  
   
 #### Example
+  
 ```js
 {
     enabled: true,
@@ -70,7 +69,26 @@ This document shows the format of data objects you may come across when using th
 | version      | Object          | Version tags. This object is in the shape of `{ hw: '', sw: 'v1.2.2', fw: 'v0.0.8' }`                                                 |
 | power        | Object          | Power source. This object is in the shape of `{ type: 'battery', voltage: '5 V' }`. The type can be 'line', 'battery' or 'harvester'. |
 | _Others_    | _Depends_ | Other attrs                                                                                                |  
-
+  
+#### Example
+  
+```js
+{
+    manufacturer: 'freebird',
+    model: 'lwmqn-7688-duo',
+    serial: 'lwmqn-2016-03-15-01',
+    version: {
+        hw: 'v1.2.0',
+        sw: 'v0.8.4',
+        fw: 'v2.0.0'
+    },
+    power: {
+        type: 'line',
+        voltage: '5V'
+    }
+}
+```
+  
 <a name="Dev_props"></a>
 <br />
 ********************************************
@@ -82,7 +100,17 @@ This document shows the format of data objects you may come across when using th
 | description | String    | Device description. Default will be an empty string `''` if not set.                                       |  
 | location    | String    | Location of this device. Default will be an empty string `''`  if not set.                                 |  
 | _Others_    | _Depends_ | Other props                                                                                                |  
-
+  
+#### Example
+  
+```js
+{
+    name: 'home sensor 1',
+    description: 'It measures temp and humidity in kitchen.',
+    location: 'kitchen'
+}
+```
+  
 <a name="Gad_panel"></a>
 <br />
 ********************************************
@@ -93,7 +121,17 @@ This document shows the format of data objects you may come across when using th
 | enabled   | Boolean | Indicate whether this gadget is enabled                            |
 | profile   | String  | Profile of this gadget, can be any string, such as 'Home'          |
 | classId   | String  | Gadget class to tell what kind of an application is on this gadget |
-
+  
+#### Example
+  
+```js
+{
+    enabled: true,
+    profile: 'Home',
+    classId: 'temperature'
+}
+```
+  
 <a name="Gad_attrs"></a>
 <br />
 ********************************************
@@ -102,6 +140,15 @@ This document shows the format of data objects you may come across when using th
 | Property    | Type      | Description                                                                                                                                                                       |  
 |-------------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|  
 | _Others_    | _Depends_ | Remote attributes depend on classId of gadget. For a temperature sensor, it will have an attribute `sensorValue`, and may have attributes like `units` and `resetMinMaxMeaValues`. The possible attributes are listed [here](https://github.com/PeterEB/smartobject/blob/master/docs/templates.md). |  
+  
+#### Example
+  
+```js
+{
+    sensorValue: 26.4 ,
+    unit: 'Cels'
+}
+```
 
 <a name="Gad_props"></a>
 <br />
@@ -113,7 +160,16 @@ This document shows the format of data objects you may come across when using th
 | name        | String    | Human-readable name of this gadget, default will be a string of `'unknown'` if not set                     |  
 | description | String    | Gadget description. Default will be an empty string `''` if not set                                        |  
 | _Others_    | _Depends_ | Other props                                                                                                |  
-
+  
+#### Example
+  
+```js
+{
+    name: 'sivann temperature sensor',
+    description: 'Do not remove this sensor'
+}
+```
+  
   
 <br />
   
