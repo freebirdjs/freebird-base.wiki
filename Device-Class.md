@@ -17,7 +17,11 @@ if (dev2)
 ```
 
 <br />
+  
+********************************************
 
+## Netcore APIs
+  
 The following table lists the description for each method on a device instance.  
 
 | API                                     | Description                                                                                    |
@@ -39,20 +43,8 @@ The following table lists the description for each method on a device instance.
   
 <br />
   
-
-The following table lists the description for each data object used on a device instance.  
-
-| Data Format               | Description                             |
-|---------------------------|-----------------------------------------|
-| [netInfoObj](#Dev_net)    | Network information.                    |
-| [devAttrsObj](#Dev_attrs) | Attributes of the remote device.        |
-| [devPropsObj](#Dev_props) | User-defined properties on this device. |
-
-<br />
-
 ********************************************
-## APIs
-
+  
 <a name="API_isEnabled"></a>
 <br />
 ### .isEnabled()
@@ -507,3 +499,8 @@ myDevice.maintain(function (err) {
         console.log('device refreshed.');
 });
 ```
+  
+<br />
+  
+<br />
+  
