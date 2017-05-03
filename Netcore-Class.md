@@ -28,11 +28,6 @@ The Netcore Class is the abstraction for a network controller which provides met
 
 </br>
 
-* API for Netcore Implementers
-    * Please refer to [How to create your own netcore](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreBuild.md)
-
-</br>
-
 ********************************************
 
 ## Basic Methods
