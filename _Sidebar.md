@@ -26,11 +26,11 @@
 **Appendix**
 
 * Device data object format
-    - [netInfoObj]()
-    - [devAttrsObj]()
-    - [devPropsObj]()
+    - [netInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#netinfoobj-network-information)
+    - [devAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#devattrsobj-attributes-on-the-remote-device)
+    - [devPropsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#devpropsobj-user-defined-properties-on-the-server-side-proxy-device)
 * Gadget data object format
-    - [panelInfoObj]()
-    - [gadAttrsObj]()
-    - [gadPropsObj]()
+    - [panelInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#panelinfoobj-panel-information)
+    - [gadAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#gadattrsobj-attributes-on-the-remote-gadget)
+    - [gadPropsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#gadpropsobj-user-defined-properties-on-the-server-side-proxy-gadget)
  
