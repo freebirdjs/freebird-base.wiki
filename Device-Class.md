@@ -1,4 +1,20 @@
 The Device Class defines a device which can have many gadgets(applications) on it. A device is a real machine-node in the network, such as a CC2530 ZigBee SoC, a CC2540 BLE SoC, a MT7688 WiFi module, .etc. This document will show you what methods does a device have.  
+<br />
+
+### Finding a device managed by the freebird
+
+One can use `freebird.findById()` or `freebird.findByNet()` to find a device that has been registered to the freebird.  
+
+```js
+var dev1 = freebird.findById('device', 26);
+var dev2 = freebird.findByNet('device', 'my-netcore-mqtt', '00:0c:29:ff:ed:7c');
+
+if (dev1)
+    console.log(dev1.get('id'));
+
+if (dev2)
+    console.log(dev2.get('id'));
+```
 
 <br />
 
@@ -34,22 +50,8 @@ The following table list the description for each data object used on a device i
 
 <br />
 
-### Find a device managed by the freebird
-
-To find a device that has been registered to the freebird, one can use `freebird.findById()` or `freebird.findByNet()`.  
-
-```js
-var dev1 = freebird.findById('device', 26);
-var dev2 = freebird.findByNet('device', 'my-netcore-mqtt', '00:0c:29:ff:ed:7c');
-
-if (dev1)
-    dev1.disable();
-
-if (dev2)
-    console.log(dev2.get('id'));
-```
-
-<br />
+********************************************
+## APIs
 
 <a name="API_isEnabled"></a>
 <br />
