@@ -19,6 +19,11 @@ if (gad2)
 
 <br />
 
+  
+********************************************
+
+## Gadget APIs
+  
 The following table list the description for each method on a gadget instance.  
 
 | API                                     | Description                                                                                    |
@@ -443,3 +448,8 @@ myGadget.writeReportCfg('sensorValue', { pmin: 60, pmax: 180 }, function (err, d
 });
 ```
 
+  
+<br />
+  
+<br />
+  
