@@ -14,7 +14,7 @@
 
 **Design Your Own Netcore**
 
-* [[How to build a netcore]]
+* [[Workflow]]
 * [[Unified data model]]
 * [[Network Drivers]]
 * [[Device Drivers]]
