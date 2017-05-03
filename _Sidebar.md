@@ -17,7 +17,7 @@
 * [[Workflow]]
 * [[Unified data model]]
 * [[APIs for Implementer]]
-* [[What should be implemented]]
+* **What should be implemented**
     - [[Model Transformer]]
     - [[Network Drivers]]
     - [[Device Drivers]]
