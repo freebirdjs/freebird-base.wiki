@@ -18,7 +18,7 @@ if (dev2)
 
 <br />
 
-The following table list the description for each method on a device instance.  
+The following table lists the description for each method on a device instance.  
 
 | API                                     | Description                                                                                    |
 |-----------------------------------------|------------------------------------------------------------------------------------------------|
@@ -40,7 +40,7 @@ The following table list the description for each method on a device instance.
 <br />
   
 
-The following table list the description for each data object used on a device instance.  
+The following table lists the description for each data object used on a device instance.  
 
 | Data Format               | Description                             |
 |---------------------------|-----------------------------------------|
@@ -55,7 +55,6 @@ The following table list the description for each data object used on a device i
 
 <a name="API_isEnabled"></a>
 <br />
-********************************************
 ### .isEnabled()
 Checks if this device is enabled.  
   
