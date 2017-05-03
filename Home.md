@@ -36,3 +36,25 @@ Here is another example:
 
 The last question here is _**who manages the machine network**_? Obviously, it's the _**Netcore**_ which starts a network, permits devices to join the network, removes a device from the network, and bans a device, like so.  
 
+<a name="NCS"></a>
+<br />
+
+## Ready-made Netcores
+  
+<br />
+  
+Here are the list of ready-made netcores that can be used with freebird.js:
+
+* [freebird-netcore-ble](https://github.com/freebirdjs/freebird-netcore-ble#3-basic-usage)
+    - Required hardware: TI CC2540 EVM, TI CC2541 USB Dongle, CSR8510 USB Dongle, Built-in BLE on PCs
+    - Install: `npm install freebird-netcore-ble --save`
+* [freebird-netcore-zigbee](https://github.com/freebirdjs/freebird-netcore-zigbee/wiki#3-basic-usage)
+    - Required hardware: TI CC2530 EVM, TI CC2531 USB Dongle
+    - Install: `npm install freebird-netcore-zigbee --save`
+* [freebird-netcore-mqtt](https://github.com/freebirdjs/freebird-netcore-mqtt/wiki#3-basic-usage)
+    - Required hardware: Ethernet or WiFi
+    - Install: `npm install freebird-netcore-mqtt --save`
+* [freebird-netcore-coap](https://github.com/freebirdjs/freebird-netcore-coap/wiki#3-basic-usage)
+    - Required hardware: Ethernet or WiFi
+    - Install: `npm install freebird-netcore-coap --save`
+
