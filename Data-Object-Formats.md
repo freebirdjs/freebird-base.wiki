@@ -89,3 +89,9 @@ This document shows the format of data objects you may come across when using th
 | name        | String    | Human-readable name of this gadget, default will be a string of `'unknown'` if not set                     |  
 | description | String    | Gadget description. Default will be an empty string `''` if not set                                        |  
 | _Others_    | _Depends_ | Other props                                                                                                |  
+
+  
+<br />
+  
+<br />
+  
