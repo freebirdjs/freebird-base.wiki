@@ -32,6 +32,28 @@ This document shows the format of data objects you may come across when using th
 | status      | String  | Can be `'unknown'`, `'online'`, `'offline'`, or `'sleep'`.                                                   |  
 | address     | Object  | The permanent and dynamic addresses of this device. This object is in the shape of `{ permanent, dynamic }`. |  
 | _Others_    | _Depends_ | Other net                                                                                                |  
+  
+#### Example
+```js
+{
+    enabled: true,
+    joinTime: 1458008311,
+    timestamp: 1458008617,
+    traffic: {
+        in: { hits: 882, bytes: 77826 }
+        out: { hits: 67, bytes: 1368  }
+    },
+    role: 'end-device',
+    parent: '0x24576052cdef',
+    maySleep: true,
+    sleepPeriod: 60,
+    status: 'online',
+    address: {
+        permanent: '0x12345678abcd',
+        dynamic: 10163 
+    }
+}
+```
 
 <a name="Dev_attrs"></a>
 <br />
