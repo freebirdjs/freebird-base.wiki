@@ -45,19 +45,6 @@ The following table list the description for each method on a gadget instance.
 <br />
   
 
-The following table list the description for each data object used on a gadget instance.  
-
-| Data Format                | Description                             |
-|----------------------------|-----------------------------------------|
-| [panelInfoObj](#Gad_panel) | Panel information.                      |
-| [gadAttrsObj](#Gad_attrs)  | Attributes on the remote gadget.        |
-| [gadPropsObj](#Gad_props)  | User-defined properties on this gadget. |
-
-<br />
-  
-
-## APIs
-
 <a name="API_isEnabled"></a>
 <br />
 ### .isEnabled()
@@ -157,9 +144,9 @@ Dump the information of this gadget.
 | id       | Number                     | Gadget id in freebird                                                           |
 | auxId    | String \| Number           | Auxiliary id to identify the gadget on a device                                 |
 | dev      | Object                     | Owner device information, `{ id: 3, permAddr: '0x12345678' }`                   |
-| panel    | [panelInfoObj](#Gad_panel) | Panel information, `{ enabled: true, profile: 'Home', classId: 'temperature' }` |
-| attrs    | [gadAttrsObj](#Gad_attrs)  | Gadget attributes                                                               |
-| props    | [gadPropsObj](#Gad_props)  | User-defined properties                                                         |
+| panel    | [panelInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#panelinfoobj-panel-information) | Panel information, `{ enabled: true, profile: 'Home', classId: 'temperature' }` |
+| attrs    | [gadAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#gadattrsobj-attributes-on-the-remote-gadget)  | Gadget attributes                                                               |
+| props    | [gadPropsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#gadpropsobj-user-defined-properties-on-the-server-side-proxy-gadget)  | User-defined properties                                                         |
 
 **Examples:**  
   
@@ -214,9 +201,9 @@ Getter to get the information by the property `name`.
 | 'permAddr'           | Get the permanent address from which device owns this gadget.                                | `myGadget.get('permAddr')` | String                              |  
 | 'dynAddr'            | Get the dynamic address from which device owns this gadget.                                  | `myGadget.get('dynAddr')`  | Number \| String                    |  
 | 'location'           | Get the location of which device owns this gadget.                                           | `myGadget.get('location')` | String                              |  
-| 'panel'              | Get panel information of this gadget.                                                        | `myGadget.get('panel')`    | Object ([panelInfoObj](#Gad_panel)) |  
-| 'attrs'              | Get attributes of this gadget.                                                               | `myGadget.get('attrs')`    | Object ([gadAttrsObj](#Gad_attrs))  |  
-| 'props'              | Get user-defined properties of this gadget.                                                  | `myGadget.get('props')`    | Object ([gadPropsObj](#Gad_props))  |  
+| 'panel'              | Get panel information of this gadget.                                                        | `myGadget.get('panel')`    | Object ([panelInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#panelinfoobj-panel-information)) |  
+| 'attrs'              | Get attributes of this gadget.                                                               | `myGadget.get('attrs')`    | Object ([gadAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#gadattrsobj-attributes-on-the-remote-gadget))  |  
+| 'props'              | Get user-defined properties of this gadget.                                                  | `myGadget.get('props')`    | Object ([gadPropsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#gadpropsobj-user-defined-properties-on-the-server-side-proxy-gadget))  |  
 
 **Returns:**  
 
@@ -276,13 +263,13 @@ Setter to set data to the gadget.
 
 * `set('panel', data)`
     - Locally set panel information on the gadget. Setting of `'enabled'` property will be ignored, one should use `enable()` and `disable()` instead to enable or disable the gadget.
-    - `data` ([panelInfoObj](#Gad_panel)): An object contains partial key-value pairs of the panel information.
+    - `data` ([panelInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#panelinfoobj-panel-information)): An object contains partial key-value pairs of the panel information.
 * `set('attrs', data)`
     - Locally set attributes on the gadget. If you like to have some additional attributes, please use `set('props', data)`.
-    - `data` ([gadAttrsObj](#Gad_attrs)): An object contains partial key-value pairs of the attributes.
+    - `data` ([gadAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#gadattrsobj-attributes-on-the-remote-gadget)): An object contains partial key-value pairs of the attributes.
 * `set('props', data)`
     - Locally set properties on the gadget. This is for customization, you are free to add any property you like.
-    - `data` ([gadPropsObj](#Gad_props)): An object contains partial key-value pairs of the properties.
+    - `data` ([gadPropsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#gadpropsobj-user-defined-properties-on-the-server-side-proxy-gadget)): An object contains partial key-value pairs of the properties.
 
 **Returns:**  
 
