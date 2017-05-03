@@ -443,36 +443,3 @@ myGadget.writeReportCfg('sensorValue', { pmin: 60, pmax: 180 }, function (err, d
 });
 ```
 
-********************************************
-## Data Formats
-
-<a name="Gad_panel"></a>
-<br />
-********************************************
-### `panelInfoObj`: Panel information
-
-| Property  | Type    |  Description                                                       |
-|-----------|---------|--------------------------------------------------------------------|
-| enabled   | Boolean | Indicate whether this gadget is enabled                            |
-| profile   | String  | Profile of this gadget, can be any string, such as 'Home'          |
-| classId   | String  | Gadget class to tell what kind of an application is on this gadget |
-
-<a name="Gad_attrs"></a>
-<br />
-********************************************
-### `gadAttrsObj`: Attributes on the remote gadget
-
-| Property    | Type      | Description                                                                                                                                                                       |  
-|-------------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|  
-| _Others_    | _Depends_ | Remote attributes depend on classId of gadget. For a temperature sensor, it will have an attribute `sensorValue`, and may have attributes like `units` and `resetMinMaxMeaValues`. The possible attributes are listed [here](https://github.com/PeterEB/smartobject/blob/master/docs/templates.md). |  
-
-<a name="Gad_props"></a>
-<br />
-********************************************
-### `gadPropsObj`: User-defined properties on this gadget
-
-| Property    | Type      | Description                                                                                                |  
-|-------------|-----------|------------------------------------------------------------------------------------------------------------|  
-| name        | String    | Human-readable name of this gadget, default will be a string of `'unknown'` if not set                     |  
-| description | String    | Gadget description. Default will be an empty string `''` if not set                                        |  
-| _Others_    | _Depends_ | Other props                                                                                                |  
