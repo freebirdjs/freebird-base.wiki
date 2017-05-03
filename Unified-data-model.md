@@ -1,8 +1,9 @@
-Freebird uses two unified data models to represent the real **device** and **gadget**. The definition of a device is a communication device, such as a zigbee module. The definition of a gadget is a single and small application implemented on the device, for example, a zigbee module has two bulbs, so we will say that this package, it uses a device (zigbee module), in its There are 2 gadgets(bulb).
+Freebird uses two unified data models **Device Class** and **Gadget Class** to represent the real-world **device** and **gadget** respectively.  
 
 * Device Class
-    - About the information in a device, the most important is the network information. You can use the device's method `dev.set('net', netInfoObj)` to set its network information. 
-    - Device has another additional information, such as manufacturer, hardware version, etc. You can use device's method `dev.set('attrs', devAttrsObj)` to set it. 
+    - Contains the device information, such as the network address, manufacturer name, hardware version.
+    - Use its method `dev.set('net', netInfoObj)` to set its network information.  
+    - Use its method `dev.set('attrs', devAttrsObj)` to set its additional information like manufacturer name. 
     - The format of `netInfoObj` and `devAttrsObj` is listed in [section 4](#Info_Dev). 
 <br />
 
