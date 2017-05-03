@@ -25,12 +25,6 @@ Netcore is a network controller which equips with implementation of freebird-def
 
 When the developer meets the above requirements. Netcore will be able to work in the freebird framework. In summary, a netcore developer must provide the following implementation:
 
-### Transform 
-
-* `nc._cookRawDev(dev, rawDev, done)`
-    - According to `rawDev` content, ues `dev.set('net')` and `dev.set('attrs')` fill in the device attributes. Then call `done(err, dev)` and fill the of the `dev` to netcore.
-* `nc._cookRawGad(gad, rawGad, done)`
-    - According to `rawGad` content, ues `gad.set('panel')` and `gad.set('attrs')` fill in the gadget attributes. Then call `done(err, dev)` and fill the of the `gad` to netcore.
 
 ### Driver 
 
