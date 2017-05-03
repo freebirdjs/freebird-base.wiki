@@ -31,7 +31,9 @@ This document shows the format of data objects you may come across when using th
 | sleepPeriod | Number  | The sleep period in seconds. This property is only valid when maySleep is `true`.                            |  
 | status      | String  | Can be `'unknown'`, `'online'`, `'offline'`, or `'sleep'`.                                                   |  
 | address     | Object  | The permanent and dynamic addresses of this device. This object is in the shape of `{ permanent, dynamic }`. |  
-| _Others_    | _Depends_ | Other net                                                                                                |  
+| _Others_    | _Depends_ | Other network informaiton                                                                                      |  
+  
+<br />
   
 #### Example
 ```js
