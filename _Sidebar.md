@@ -26,7 +26,11 @@
 **Appendix**
 
 * Device data object format
-    - [netInfoObj](), [devAttrsObj](), [devPropsObj]()
+    - [netInfoObj]()
+    - [devAttrsObj]()
+    - [devPropsObj]()
 * Gadget data object format
-    - [panelInfoObj](), [gadAttrsObj](), [gadPropsObj]()
+    - [panelInfoObj]()
+    - [gadAttrsObj]()
+    - [gadPropsObj]()
  
