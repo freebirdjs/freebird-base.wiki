@@ -25,13 +25,13 @@ The Netcore Class is the abstraction for a network controller which provides met
 | [getBlacklist()](#API_getBlacklist)     | Get the blacklist of banned devices. This method returns an array of permanent addresses. |
 | [clearBlacklist()](#API_clearBlacklist) | Clear the blacklist. This will simply unban all banned devices.                           |
 | [isBlacklisted()](#API_isBlacklisted)   | To see if a device is banned.                                                             |
-
+  
 </br>
-
+  
+</br>
+  
 ********************************************
-
-## Basic Methods
-
+## APIs
 
 <a name="API_getName"></a>
 ### .getName()
@@ -533,3 +533,8 @@ To see if a device is banned.
 nc.isBlacklisted('0x1234abcd'); // true
 nc.isBlacklisted('0x2e3c5a11'); // false
 ```
+  
+</br>
+  
+</br>
+  
