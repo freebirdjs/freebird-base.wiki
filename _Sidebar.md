@@ -15,13 +15,13 @@
 **Design Your Own Netcore**
 
 * [[Workflow]] (TBD)
-* [[Unified data model]]
-* [[APIs for Implementer]]
+* [[Unified data model]] (TBD)
+* [[APIs for Implementer]] (TBD)
 * **What should be implemented**
-    - [[Model Transformer]]
-    - [[Network Drivers]]
-    - [[Device Drivers]]
-    - [[Gadget Drivers]]
+    - [[Model Transformer]] (TBD)
+    - [[Network Drivers]] (TBD)
+    - [[Device Drivers]] (TBD)
+    - [[Gadget Drivers]] (TBD)
  
 **Appendix**
 
