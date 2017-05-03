@@ -12,7 +12,7 @@
 * [[Device | Device Class]]
 * [[Gadget | Gadget Class]]
 
-**Advanced Topics**
+**Design your own netcore**
 
 * [[How to build a netcore]]
 * [[Unified data model]]
