@@ -4,6 +4,7 @@
 
 * [What is freebird-base?](Home#WHAT)
 * [Why Netcore, Device, and Gadget?](Home#WHY)
+* [Ready-made Netcores](Home#NCS)
 
 **Main Classes**
 
