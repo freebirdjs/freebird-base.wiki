@@ -165,9 +165,9 @@ Dump the information of this device.
 | netcore  | String | Netcore name                                                     |
 | id       | Number | Device id assigned by freebird                                   |
 | gads     | Array  | Gadget records, each record has a shape of `{ gadId, auxId }`    |
-| net      | Object | Network information object ([netInfoObj](#Dev_net))              |
-| attrs    | Object | Device attributes ([devAttrsObj](#Dev_attrs))                    |
-| props    | Object | User-defined properties ([devPropsObj](#Dev_props))              |
+| net      | Object | Network information object ([netInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#netinfoobj-network-information))              |
+| attrs    | Object | Device attributes ([devAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#devattrsobj-attributes-on-the-remote-device))                    |
+| props    | Object | User-defined properties ([devPropsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#devpropsobj-user-defined-properties-on-the-server-side-proxy-device))              |
 
 
 **Examples:**  
@@ -245,9 +245,9 @@ Getter to get the required information.
 | 'status'            | Get device status. Could be `'online'`, `'offline'`, `'sleep'`, and `'unknown'`.                                                        | `dev.get('status')`     |  String                        |  
 | 'gadTable'          | Get the table of gadget records on this device. Returns an array in a shape of `[ { gadId, auxId }, ... ]`.                             | `dev.get('gadTable')`   |  Array                         |  
 | 'traffic'           | Get the current traffic record of this device. Returns an object in a shape of `{ in: { hits, bytes }, out: { hits, bytes } }`.         | `dev.get('traffic')`    |  Object                        |  
-| 'net'               | Get network information of this device.                                                                                                | `dev.get('net')`        |  Object ([netInfoObj](#Dev_net))    |  
-| 'attrs'             | Get attributes of this device.                                                                                                          | `dev.get('attrs')`      |  Object ([devAttrsObj](#Dev_attrs)) |  
-| 'props'             | Get user-defined properties of this device.                                                                                            | `dev.get('props')`      |  Object ([devPropsObj](#Dev_props)) |  
+| 'net'               | Get network information of this device.                                                                                                | `dev.get('net')`        |  Object ([netInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#netinfoobj-network-information))   |  
+| 'attrs'             | Get attributes of this device.                                                                                                          | `dev.get('attrs')`      |  Object ([devAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#devattrsobj-attributes-on-the-remote-device)) |  
+| 'props'             | Get user-defined properties of this device.                                                                                            | `dev.get('props')`      |  Object ([devPropsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#devpropsobj-user-defined-properties-on-the-server-side-proxy-device)) |  
 
 
 **Returns:**  
@@ -348,13 +348,13 @@ Setter to set a value to the device. This method is mostly called by the netcore
   
 * `set('net', data)`
     - Locally set network information on the device. Setting of `'enabled'` property will be ignored, one should use `enable()` and `disable()` instead to enable or disable the device.
-    - `data` ([netInfoObj](#Dev_net)): An object contains (partial) key-value pairs of the network information.  
+    - `data` ([netInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#netinfoobj-network-information)): An object contains (partial) key-value pairs of the network information.  
 * `set('attrs', data)`
-    - Locally set (partial) attributes on the device. Only attributes listed in [devAttrsObj](#Dev_attrs) are accepted. If you like to have some additional attributes, please use `set('props', data)`.
-    - `data` ([devAttrsObj](#Dev_attrs)): An object contains key-value pairs of the attributes.
+    - Locally set (partial) attributes on the device. Only attributes listed in [devAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#devattrsobj-attributes-on-the-remote-device) are accepted. If you like to have some additional attributes, please use `set('props', data)`.
+    - `data` ([devAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#devattrsobj-attributes-on-the-remote-device)): An object contains key-value pairs of the attributes.
 * `set('props', data)`
     - Locally set properties on the device. This is for customization, you are free to add any property you like to `props`.
-    - `data` ([devPropsObj](#Dev_props)): An object contains (partial) key-value pairs of the properties.
+    - `data` ([devPropsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#devpropsobj-user-defined-properties-on-the-server-side-proxy-device)): An object contains (partial) key-value pairs of the properties.
 
 **Returns:**  
 
