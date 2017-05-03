@@ -4,7 +4,7 @@ The Netcore Class is the abstraction for a network controller which provides met
   
 ********************************************
 
-## Device APIs
+## Netcore APIs
   
 
 | API                                     | Description                                                                               |
