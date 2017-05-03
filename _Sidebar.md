@@ -23,4 +23,10 @@
     - [[Device Drivers]]
     - [[Gadget Drivers]]
  
+**Appendix**
 
+* Device data object format
+    - [netInfoObj](), [devAttrsObj](), [devPropsObj]()
+* Gadget data object format
+    - [panelInfoObj](), [gadAttrsObj](), [gadPropsObj]()
+ 
