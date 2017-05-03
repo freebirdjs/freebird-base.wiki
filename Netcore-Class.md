@@ -2,6 +2,11 @@ The Netcore Class is the abstraction for a network controller which provides met
   
 </br>
   
+********************************************
+
+## Device APIs
+  
+
 | API                                     | Description                                                                               |
 |-----------------------------------------|-------------------------------------------------------------------------------------------|
 | [getName()](#API_getName)               | Get netcore name.                                                                         |
@@ -31,8 +36,7 @@ The Netcore Class is the abstraction for a network controller which provides met
 </br>
   
 ********************************************
-## APIs
-
+  
 <a name="API_getName"></a>
 ### .getName()
 Get netcore name.  
