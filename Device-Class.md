@@ -20,7 +20,7 @@ if (dev2)
   
 ********************************************
 
-## Netcore APIs
+## Device APIs
   
 The following table lists the description for each method on a device instance.  
 
