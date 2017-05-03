@@ -18,3 +18,235 @@
 * ping: `function(permAddr, done) {}`
     - Ping the remote device. Where `permAddr` is the device permanent address. Called `done(err, time)` after done. Where `time` is the round-trip time in milliseconds.
 
+
+<a name ="API_start"></a>
+<br />
+********************************************
+### start(callback)
+
+Start low-level controller.
+
+**Arguments:**  
+
+1. `callback` (_Function_): `function (err) {}`.  
+
+**Returns:**  
+
+* _none_  
+
+**Examples:**  
+  
+```js
+var netDrvs = {
+    start: function (callback) {
+        // your implementation
+
+        callback(null);  // call at the end
+    },
+    ...
+};
+```
+
+<a name ="API_stop"></a>
+<br />
+********************************************
+### stop(callback)
+
+Stop low-level controller.
+
+**Arguments:**  
+
+1. `callback` (_Function_): `function (err) {}`.  
+
+**Returns:**  
+
+* _none_  
+
+**Examples:**  
+  
+```js
+var netDrvs = {
+    stop: function (callback) {
+        // your implementation
+
+        callback(null);  // call at the end
+    },
+    ...
+};
+```
+
+<a name ="API_reset"></a>
+<br />
+********************************************
+### reset(mode, callback)
+
+Reset low-level controller.
+
+**Arguments:**  
+
+1. `mode` (_Number_): `0` for a soft reset and `1` for a hard reset. It will perform the soft reset if `mode` is not given.
+2. `callback` (_Function_): `function (err) {}`.  
+
+**Returns:**  
+
+* _none_  
+
+**Examples:**  
+  
+```js
+var netDrvs = {
+    reset: function (mode, callback) {
+        // your implementation
+
+        callback(null);  // call at the end
+    },
+    ...
+};
+```
+
+<a name ="API_permitJoin"></a>
+<br />
+********************************************
+### permitJoin(duration, callback)
+
+Let low-level controller allow devices to join its network. 
+
+**Arguments:**  
+
+1. `duration` (_Number_): Duration in seconds for the netcore to allow devices to join the network. Set it to `0` can immediately close the admission.
+2. `callback` (_Function_): `function (err, timeLeft) {}`. `timeLeft` (_Number_) is a number that indicates time left for device joining in seconds. 
+
+**Returns:**  
+
+* _none_  
+
+**Examples:**  
+  
+```js
+var netDrvs = {
+    permitJoin: function (duration, callback) {
+        // your implementation
+
+        callback(null, timeLeft);  // call at the end
+    },
+    ...
+};
+```
+
+<a name ="API_remove"></a>
+<br />
+********************************************
+### remove(permAddr, callback)
+
+Remove a remote device from the network.
+
+**Arguments:**  
+
+1. `permAddr` (_String_): Device permanent address.
+2. `callback` (_Function_): `function (err, permAddr) {}`. `permAddr` (_String_) is the permananet address of that device.  
+
+**Returns:**  
+
+* _none_  
+
+**Examples:**  
+  
+```js
+var netDrvs = {
+    remove: function (permAddr, callback) {
+        // your implementation
+
+        callback(null, permAddr);  // call at the end
+    },
+    ...
+};
+```
+
+<a name ="API_ban"></a>
+<br />
+********************************************
+### ban(permAddr, callback)
+
+Ban a device from the network. This driver is optional. 
+
+**Arguments:**  
+
+1. `permAddr` (_String_): Device permanent address.
+2. `callback` (_Function_): `function (err, permAddr) {}`. `permAddr` (_String_) is the permananet address of that device.
+
+**Returns:**  
+
+* _none_  
+
+**Examples:**  
+  
+```js
+var netDrvs = {
+    ban: function (permAddr, callback) {
+        // your implementation
+
+        callback(null, permAddr);  // call at the end
+    },
+    ...
+};
+```
+
+<a name ="API_unban"></a>
+<br />
+********************************************
+### unban(permAddr, callback)
+
+Unban a device. This driver is optional. 
+
+**Arguments:**  
+
+1. `permAddr` (_String_): Device permanent address.
+2. `callback` (_Function_): `function (err, permAddr) {}`. `permAddr` (_String_) is the permananet address of that device.   
+
+**Returns:**  
+
+* _none_  
+
+**Examples:**  
+  
+```js
+var netDrvs = {
+    unban: function (permAddr, callback) {
+        // your implementation
+
+        callback(null, permAddr);  // call at the end
+    },
+    ...
+};
+```
+
+<a name ="API_ping"></a>
+<br />
+********************************************
+### ping(permAddr, callback)
+
+Ping a remote device.  
+
+**Arguments:**  
+
+1. `permAddr` (_String_): Device permanent address.
+2. `callback` (_Function_): `function (err, time) {}`. `time` (_Number_) is the round-trip time in milliseconds, e.g., 16.  
+
+**Returns:**  
+
+* _none_  
+
+**Examples:**  
+  
+```js
+var netDrvs = {
+    ping: function (permAddr, callback) {
+        // your implementation
+
+        callback(null, time);  // call at the end
+    },
+    ...
+};
+```
+
+<br />
