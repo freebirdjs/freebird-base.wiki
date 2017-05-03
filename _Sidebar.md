@@ -2,9 +2,9 @@
 
 **Overview**
 
-* [What is freebird-base?](Home#WHAT)
-* [Why Netcore, Device, and Gadget?](Home#WHY)
-* [Ready-made Netcores](Home#NCS)
+* [What is freebird-base?](https://github.com/freebirdjs/freebird-base/wiki#WHAT)
+* [Why Netcore, Device, and Gadget?](https://github.com/freebirdjs/freebird-base/wiki#WHY)
+* [Ready-made Netcores](https://github.com/freebirdjs/freebird-base/wiki#NCS)
 
 **Main Classes**
 
