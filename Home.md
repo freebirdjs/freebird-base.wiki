@@ -4,11 +4,11 @@
 
 **freebird-base** provides three base classes used by [freebird](https://github.com/freebirdjs/freebird) IoT framework. These classes are abstractions of the network controller, network device, and real appliance, respectively.  
   
-| Class Description                                                                                                     | Example                                                                               |
-|-----------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
-| [[ Netcore | Netcore Class]] is a network controller responsible for message transportation and network management. | A zigbee coordinator or a BLE central controller.                                     |
-| [[ Device | Device Class]] is a wired/wireless machine in the network.                                              | A zigbee end-device, a BLE peripheral, a MQTT client, or a CoAP server(LWM2M client). |
-| [[ Gadget | Gadget Class]] represents something specific and functional in our life.                                | A temperature sensor, a light switch, or a barometer.                                 |
+| Class                        | Description                                                                         | Example                                                                               |
+|------------------------------|-------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------|
+| [[ Netcore | Netcore Class]] | A network controller responsible for message transportation and network management. | A zigbee coordinator or a BLE central controller.                                     |
+| [[ Device | Device Class]]   | A wired/wireless machine in the network.                                            | A zigbee end-device, a BLE peripheral, a MQTT client, or a CoAP server(LWM2M client). |
+| [[ Gadget | Gadget Class]]   | Something specific and functional in our life.                                      | A temperature sensor, a light switch, or a barometer.                                 |
   
 
 <a name="WHY"></a>
