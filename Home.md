@@ -43,7 +43,7 @@ The last question here is _**who manages the machine network**_? Obviously, it's
   
 <br />
   
-Here are the list of ready-made netcores that can be used with freebird.js:
+Here are the list of ready-made netcores that can be used directly with freebird.js:
 
 * [freebird-netcore-ble](https://github.com/freebirdjs/freebird-netcore-ble#3-basic-usage)
     - Required hardware: TI CC2540 EVM, TI CC2541 USB Dongle, CSR8510 USB Dongle, Built-in BLE on PCs
