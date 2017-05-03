@@ -2,6 +2,23 @@ The Gadget Class defines a gadget (an application), such as a temperature sensor
 
 <br />
 
+### Finding a gadget managed by the freebird
+
+One can use `freebird.findById()` or `freebird.findByNet()` to find a gadget that has been registered to the freebird.  
+
+```js
+var gad1 = freebird.findById('gadget', 120);
+var gad2 = freebird.findByNet('gadget', 'my-netcore-mqtt', '00:0c:29:ff:ed:7c', 'humidity/2');
+
+if (gad1)
+    console.log(gad1.get('id'));
+
+if (gad2)
+    console.log(gad2.get('id'));
+```
+
+<br />
+
 The following table list the description for each method on a gadget instance.  
 
 | API                                     | Description                                                                                    |
@@ -32,27 +49,12 @@ The following table list the description for each data object used on a gadget i
 | [gadPropsObj](#Gad_props)  | User-defined properties on this gadget. |
 
 <br />
+  
 
-### Find a gadget managed by the freebird
-
-To find a gadget that has been registered to the freebird, one can use `freebird.findById()` or `freebird.findByNet()`.  
-
-```js
-var gad1 = freebird.findById('gadget', 120);
-var gad2 = freebird.findByNet('gadget', 'my-netcore-mqtt', '00:0c:29:ff:ed:7c', 'humidity/2');
-
-if (gad1)
-    gad1.disable();
-
-if (gad2)
-    console.log(gad2.get('id'));
-```
-
-<br />
+## APIs
 
 <a name="API_isEnabled"></a>
 <br />
-********************************************
 ### .isEnabled()
 To see if this gadget is enabled.  
   
