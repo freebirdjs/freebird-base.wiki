@@ -538,7 +538,8 @@ nc.isBlacklisted('0x1234abcd'); // true
 nc.isBlacklisted('0x2e3c5a11'); // false
 ```
   
-</br>
+<br />
   
-</br>
+<br />
+  
   
