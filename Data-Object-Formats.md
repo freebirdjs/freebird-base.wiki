@@ -1,5 +1,18 @@
-Data Object Formats
+This document shows the format of data objects you may come across when using the Device and Gadget instances.  
+
 ## Device
+
+* [netInfoObj](#Dev_net)
+* [devAttrsObj](#Dev_attrs)
+* [devPropsObj](#Dev_props)
+
+## Gadget
+
+* [panelInfoObj](#Gad_panel)
+* [gadAttrsObj](#Gad_attrs)
+* [gadPropsObj](#Gad_props)
+
+
 
 <a name="Dev_net"></a>
 <br />
@@ -37,7 +50,7 @@ Data Object Formats
 <a name="Dev_props"></a>
 <br />
 ********************************************
-### `devPropsObj`: User-defined properties on this device
+### `devPropsObj`: User-defined properties on the server-side proxy device
 
 | Property    | Type      | Description                                                                                                |  
 |-------------|-----------|------------------------------------------------------------------------------------------------------------|  
@@ -46,9 +59,6 @@ Data Object Formats
 | location    | String    | Location of this device. Default will be an empty string `''`  if not set.                                 |  
 | _Others_    | _Depends_ | Other props                                                                                                |  
 
-## Gadget
-
-********************************************
 <a name="Gad_panel"></a>
 <br />
 ********************************************
@@ -63,7 +73,7 @@ Data Object Formats
 <a name="Gad_attrs"></a>
 <br />
 ********************************************
-### `gadAttrsObj`: Attributes on the remote gadget
+### `gadAttrsObj`: Attributes on the **remote** gadget
 
 | Property    | Type      | Description                                                                                                                                                                       |  
 |-------------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|  
@@ -72,7 +82,7 @@ Data Object Formats
 <a name="Gad_props"></a>
 <br />
 ********************************************
-### `gadPropsObj`: User-defined properties on this gadget
+### `gadPropsObj`: User-defined properties on the server-side proxy gadget
 
 | Property    | Type      | Description                                                                                                |  
 |-------------|-----------|------------------------------------------------------------------------------------------------------------|  
