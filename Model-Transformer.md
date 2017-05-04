@@ -83,6 +83,8 @@ When transform procedure accomplishes, call `done(err, gad)` to pass the fullfil
 **Examples:**  
   
 ```js
+// An simple implementation of the gadget model transformer
+
 nc._cookRawGad = function (gad, rawGad, done) {
     gad.set('panel', {
         profile: 'home',
@@ -101,4 +103,3 @@ nc._cookRawGad = function (gad, rawGad, done) {
 <br />
   
 <br />
-  
