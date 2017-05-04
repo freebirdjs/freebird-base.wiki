@@ -29,7 +29,7 @@ var devDrvs = {
 ********************************************
 ### read(permAddr, attrName, done)
 
-Read device attribute from the remote device.
+Read the device attribute from a remote device.
 
 **Arguments:**  
 
@@ -60,7 +60,7 @@ var devDrvs = {
 ********************************************
 ### write(permAddr, attrName, val, done)
 
-Remotely write a value to an attribute on the device.
+Remotely write a value to the attribute on a device.
 
 **Arguments:**  
 
@@ -119,4 +119,3 @@ var devDrvs = {
 <br />
   
 <br />
-  
