@@ -1,23 +1,9 @@
 <br />
+  
 This document gives the Netcore APIs for implementers, **not for Netcore users**!
-
-<br />
+  
 ## Netcore APIs for Implementers to Call
-
-* Create a netcore
-* .registerNetDrivers()
-* .registerDevDrivers()
-* .registerGadDrivers()
-* .commitReady()
-* .commitDevNetChanging()
-* .commitDevIncoming()
-* .commitDevLeaving()
-* .commitGadIncoming()
-* .commitDevReporting()
-* .commitGadReporting()
-* .dangerouslyCommitGadReporting()
-
-
+  
 | API                                                 | Description                                                                                    |
 |-----------------------------------------------------|------------------------------------------------------------------------------------------------|
 | [Create a netcore](#API_createNetcore)              | Use `require('freebird-base').createNetcore()` to create a new instance of Netcore.            |
