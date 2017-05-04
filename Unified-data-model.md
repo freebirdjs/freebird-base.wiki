@@ -61,7 +61,7 @@ The instance of this class contains the application information (panel info) and
 | profile      | String  | optional  | The profile of this object. e.g., `'HA'` (which means home automation)  |
 
   
-* Use `gad.set('attrs', gadAttrsObj)` to set gadget attributes. According to which classId the gadget has, some propertys in `gadAttrsObj` are mandatory and some are optional. You may need to remotely read the gadget attributes to get all data you need.  
+* Use `gad.set('attrs', gadAttrsObj)` to set gadget attributes. According to which classId the gadget has, some properties in `gadAttrsObj` are mandatory and some are optional. You may need to remotely read the gadget attributes to get all data you need.  
 
 | Property    | Type      | Description                                                                                                                                                                       |  
 |-------------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|  
