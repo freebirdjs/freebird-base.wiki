@@ -16,7 +16,7 @@ var netDrvs = {
 }
 ````
   
-, and then call `nc.registerNetDrivers(netDrvs)` to register then to the netcore.
+, and then call `nc.registerNetDrivers(netDrvs)` to register them to the netcore.
 <br />
 ********************************************
 
