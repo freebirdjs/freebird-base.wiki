@@ -124,6 +124,7 @@ This document shows the format of data objects you may come across when using th
 | profile   | String  | Profile of this gadget, can be any string, such as 'Home'          |
 | classId   | String  | Gadget class to tell what kind of an application is on this gadget |
   
+<a name="Gad_important"></a>
 **<< Important >>**  
 
 Here _**classId**_ is an IPSO-defined identifier, where the _string ids_ are [listed in this table](https://github.com/simenkid/lwm2m-id/wiki/Object-Ids#ipsooma-lwm2m-object-ids).
