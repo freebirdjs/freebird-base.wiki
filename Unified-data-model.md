@@ -1,10 +1,40 @@
 Freebird uses two unified data models **Device Class** and **Gadget Class** to represent the real-world **device** and **gadget** respectively.  
+  
+## Device Class
+  
+The instance of this class contains the device network information and attributes, such as the network address, manufacturer name, and hardware version. The network data and attributes are described by [netInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#netinfoobj-network-information) and [devAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#devattrsobj-attributes-on-the-remote-device) objects, respectively.
 
-* Device Class
-    - Contains the device information, such as the network address, manufacturer name, hardware version.
-    - Use its method `dev.set('net', netInfoObj)` to set its network information.  
-    - Use its method `dev.set('attrs', devAttrsObj)` to set its additional information like manufacturer name. 
-    - The format of `netInfoObj` and `devAttrsObj` is listed in [section 4](#Info_Dev). 
+### Getter
+
+* Use API [dev.get()](https://github.com/freebirdjs/freebird-base/wiki/Device-Class#API_get) to get the interested information about the device.
+* Example: `dev.get('net')`, `dev.get('attrs')`, `dev.get('permAddr')`, `dev.get('status')`, .etc
+
+### Setter
+
+* Use API [dev.set()](https://github.com/freebirdjs/freebird-base/wiki/Device-Class#API_set) to set data to the device.
+* Exmaple: `dev.set('net', netInfoObj)`, `dev.set('attrs', partial_devAttrsObj)`, .etc
+* The object `netInfoObj` accepts the fields shown in the following table, where only `address` is required.
+
+| Property     | Type    | Mandatory | Description                                   |
+|--------------|---------|-----------|-----------------------------------------------|
+| address      | Object  | required  | Device address object `{ permanent, dynamic }`, where `permanent` is the permanent address and `dynamic` is dynamic address for the device. Noted that `permanent` address must be a string and `dynamic` address can be either a string or a number. |
+| role         | String  | optional  | The network role of the device which depends on the protocol, e.g., zigbee may use 'router', 'end-device', and BLE may use 'central', 'peripheral'               |
+| parent       | String  | optional  | The permanent address of the device's parent node. If a device is directly centralized to the netcore (star topology), then this field must be '0'. The default value of this field is '0'.                            |
+| maySleep     | Boolean | optional  | Set this field to `true` if the device may enter sleep mode. The default value is `false`.            |
+| sleepPeriod  | Number  | optional  | This field is valid when `maySleep` is `true`. Set the number of seconds if you know the sleeping duraiton of the device. Freebird uses this value for device status checking algorithm.                           |
+
+* All propertys in `devAttrsObj` are optional but should be filled as possible as you can. In order to meet these fields, you may need to remotely read the device attribute a few times.
+
+| Property     | Type    | Mandatory | Description                                   |
+|--------------|---------|-----------|-----------------------------------------------|
+| manufacturer | String  | optional  | Manufacturer name or identifier               |
+| model        | String  | optional  | Hardware module model                         |
+| serial       | String  | optional  | Hardware serial or serial number              |
+| version      | Object  | optional  | The attributes of this object `{ hw, sw, fw }` are used to record the version number of the hardware (`hw`), software (`sw`), and firmware (`fw`). The version number must be a string.                             |
+| power        | Object  | optional  | This object `{ type, voltage }` is used to record the power supply type of the hardware. Where the `type` attribute accepts the `'line'`, `'battery'`, or `'harvester'` three strings to represent the power supply type, and the voltage is filled with the string containing the unit. e.g., `'5 V'`                        |
+
+
+
 <br />
 
 * Gadget Class
@@ -23,28 +53,8 @@ To set network information for a device, use its method `dev.set('net', netInfoO
 
 ### dev.set('net', netInfoObj)
 
-* The object `netInfoObj` accepts the fields as follows. Where only `address` is required. `address` is an object with permanent address (`permanent`) and dynamic address (`dynamic`).
-
-| Property     | Type    | Mandatory | Description                                   |
-|--------------|---------|-----------|-----------------------------------------------|
-| address      | Object  | required  | Device address record object `{ permanent, dynamic }`. `permanent` is  permanent address and `dynamic` is dynamic address, these are required. `permanent` address can only be a string, and `dynamic` address can be a string or a number.                        |
-| role         | String  | optional  | The network role of the device. Depending on the protocol may have a different string to represent its role. e.g., zigbee may use 'router', 'end-device', and BLE may use 'central', 'peripheral'               |
-| parent       | String  | optional  | The permanent address of the parent node of the device. If not a mesh network, all devices may be centralized to the netcore. Which means that the netcore is the parent node of all nodes. Then this field should be filled with '0', The default is '0'.                            |
-| maySleep     | Boolean | optional  | If you are sure your device might sleep. Please set this field `true`. It will be related to Freebird how to confirm whether the device online algorithm. The default is `false`.            |
-| sleepPeriod  | Number  | optional  | This field is valid when `maySleep` is `true`. If you know the device sleep cycle. Please set the number of seconds for the cycle. Freebird will use this to adjust its current status checking algorithm.                           |
-
 
 ### dev.set('attrs', devAttrsObj)
-
-* All of the propertys in `devAttrsObj` are optional. But should be filled in as much as possible. In order to meet these fields, you may need to remotely read the device attribute a few times.
-
-| Property     | Type    | Mandatory | Description                                   |
-|--------------|---------|-----------|-----------------------------------------------|
-| manufacturer | String  | optional  | Manufacturer name or identifier               |
-| model        | String  | optional  | Hardware module model                         |
-| serial       | String  | optional  | Hardware serial or serial number              |
-| version      | Object  | optional  | The attributes of this object `{ hw, sw, fw }` are used to record the version number of the hardware (`hw`), software (`sw`), and firmware (`fw`). The version number must be a string.                             |
-| power        | Object  | optional  | This object `{ type, voltage }` is used to record the power supply type of the hardware. Where the `type` attribute accepts the `'line'`, `'battery'`, or `'harvester'` three strings to represent the power supply type, and the voltage is filled with the string containing the unit. e.g., `'5 V'`                        |
 
 <a name="Info_Gad"></a>
 <br />
