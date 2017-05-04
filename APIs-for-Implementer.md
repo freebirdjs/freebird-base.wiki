@@ -22,7 +22,8 @@ This document gives the Netcore APIs for implementers to call, **not for Netcore
 
 ### Create a netcore 
 
-<a name ="API_Netcore"></a>
+<a name ="API_createNetcore"></a>
+<br />
 ********************************************
 ### new Netcore(name, controller, protocol[, opt])
 
@@ -72,6 +73,7 @@ var nc = fbBase.createNetcore('freebird-netcore-ble', controller, {
 ```
 
 <a name="API_registerNetDrivers"></a>
+<br />
 ********************************************
 ### .registerNetDrivers(netDrvs)
 Register network drivers to the netcore.  
@@ -110,8 +112,9 @@ var netDrvs = {
 nc.registerNetDrivers(netDrvs);
 ```
 
-********************************************
 <a name="API_registerDevDrivers"></a>
+<br />
+********************************************
 ### .registerDevDrivers(devDrvs)
 Register device drivers to the netcore.  
   
@@ -141,8 +144,10 @@ var devDrvs = {
 nc.registerDevDrivers(devDrvs);
 ```
 
-********************************************
+
 <a name="API_registerGadDrivers"></a>
+<br />
+********************************************
 ### .registerGadDrivers(gadDrvs)
 Register gadget drivers to the netcore.  
   
@@ -176,8 +181,10 @@ var gadDrvs = {
 nc.registerDevDrivers(gadDrvs);
 ```
 
-********************************************
+
 <a name="API_commitReady"></a>
+<br />
+********************************************
 ### .commitReady()
 Commit ready to tell the netcore that the network controller is ready. Everytime the netcore starts, reboots, or resset, it must call `nc.commitReady()` to let the netcore know.  
   
@@ -195,8 +202,9 @@ Commit ready to tell the netcore that the network controller is ready. Everytime
 nc.commitReady();
 ```
 
-********************************************
 <a name="API_commitDevNetChanging"></a>
+<br />
+********************************************
 ### .commitDevNetChanging(permAddr, changes)
 Commit the network status when a device changes its status.  
   
@@ -214,8 +222,9 @@ Commit the network status when a device changes its status.
 nc.commitDevNetChanging('0x0123456789', { status: 'online' });
 ```
 
-********************************************
 <a name="API_commitDevIncoming"></a>
+<br />
+********************************************
 ### .commitDevIncoming(permAddr, rawDev)
 Commit a device incoming message to netcore when a device comes in.  
   
@@ -233,8 +242,9 @@ Commit a device incoming message to netcore when a device comes in.
 nc.commitDevIncoming('0x0123456789', rawDev);
 ```
 
-********************************************
 <a name="API_commitDevLeaving"></a>
+<br />
+********************************************
 ### .commitDevLeaving(permAddr)
 Commit a device leaving message to netcore when a device leave from the network.  
   
@@ -252,8 +262,9 @@ Commit a device leaving message to netcore when a device leave from the network.
 nc.commitDevLeaving('0x0123456789');
 ```
 
-********************************************
 <a name="API_commitGadIncoming"></a>
+<br />
+********************************************
 ### .commitGadIncoming(permAddr, auxId, rawGad)
 Commit a gadget incoming message to netcore when a gadget comes in.  
   
@@ -271,8 +282,9 @@ Commit a gadget incoming message to netcore when a gadget comes in.
 nc.commitGadIncoming('0x0123456789', 'temperature/0', rawGad);
 ```
 
-********************************************
 <a name="API_commitDevReporting"></a>
+<br />
+********************************************
 ### .commitDevReporting(permAddr, devAttrs)
 Commit a device reporting message to netcore when a device reports its attribtue(s).  
   
@@ -290,8 +302,9 @@ Commit a device reporting message to netcore when a device reports its attribtue
 nc.commitDevReporting('0x0123456789', { manufacturer: 'xxx' });
 ```
 
-********************************************
 <a name="API_commitGadReporting"></a>
+<br />
+********************************************
 ### .commitGadReporting(permAddr, auxId, gadAttrs)
 Commit a gadget reporting message to netcore when a gadget reports its attribtue(s).  
   
@@ -309,8 +322,10 @@ Commit a gadget reporting message to netcore when a gadget reports its attribtue
 nc.commitGadReporting('0x0123456789', 'temperature/0', { sensorValue: 27.8 });
 ```
 
-********************************************
+
 <a name="API_dangerouslyCommitGadReporting"></a>
+<br />
+********************************************
 ### .dangerouslyCommitGadReporting(permAddr, auxId, gadAttrs)
 Dangerously commit a gadget reporting message to netcore when a gadget reports its attribtue(s). This will restructure the attrs data in the gadget instance. Use this API when you do know what you are doing.  
   
@@ -330,3 +345,8 @@ nc.dangerouslyCommitGadReporting('0x12345678abcde', 'dIn/6', {
     yy: 2
 });
 ```
+  
+<br />
+  
+<br />
+  
