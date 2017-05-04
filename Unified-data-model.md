@@ -39,11 +39,8 @@ The instance of this class contains the device network information and attribute
 | version      | Object  | optional  | This object in shape of `{ hw, sw, fw }` is to record the hardware (hw), software (sw), and firmware (fw) verions. The version must be a string.                             |
 | power        | Object  | optional  | This object in shape of `{ type, voltage }` is to record the power supply type, where `type` can be 'line', 'battery', or 'harvester', and `voltage` is a string with an unit. e.g., '5 V'                        |
 
-
-<br />
 <br />
   
-
 ## Gadget Class
   
 The instance of this class contains the application information (panel info) and attributes of a gadget. The application information and attributes are described by [panelInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#panelinfoobj-panel-information) and [gadAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#gadattrsobj-attributes-on-the-remote-gadget) objects, respectively.
@@ -56,7 +53,7 @@ The instance of this class contains the application information (panel info) and
 ### Setter
 
 * Use API [gad.set()](https://github.com/freebirdjs/freebird-base/wiki/Gadget-Class#API_set) to set data to the gadget.
-* Use `gad.set('panel', panelInfoObj)` to set panel information of the gadget. The `classId` property is a must and it is an IPSO-defined identifier in string, which tells the kind of this gadget is, for example, 'temperature', 'presence', 'buzzer', .etc. Please see [**panelInfoObj <<Important>>**](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#Gad_important) for details.  
+* Use `gad.set('panel', panelInfoObj)` to set panel information of the gadget. The `classId` property is a must and it is an IPSO-defined identifier in string, which tells the kind of this gadget is, for example, 'temperature', 'presence', 'buzzer', .etc. Please see [**panelInfoObj <\<Important\>>**](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#Gad_important) for details.  
   
 | Property     | Type    | Mandatory | Description                                    |
 |--------------|---------|-----------|------------------------------------------------|
