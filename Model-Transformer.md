@@ -1,22 +1,22 @@
-### Transform 
+<br />
 
-* `nc._cookRawDev(dev, rawDev, done)`
-    - According to `rawDev` content, ues `dev.set('net')` and `dev.set('attrs')` fill in the device attributes. Then call `done(err, dev)` and fill the of the `dev` to netcore.
-* `nc._cookRawGad(gad, rawGad, done)`
-    - According to `rawGad` content, ues `gad.set('panel')` and `gad.set('attrs')` fill in the gadget attributes. Then call `done(err, dev)` and fill the of the `gad` to netcore.
+Freebird uses two unified data models **Device Class** and **Gadget Class** to represent the real-world device and gadget respectively. Thus, a netcore implementer has responsibility to transform any of the raw device and gadget(application) data into the unified model. Freebird leaves two tamplate methods `nc._cookRawDev()` and `nc._cookRawGad` for the implementers to provide the transform implementations.
 
+**<\< Important \>>:**
+`nc._cookRawDev()` and `nc._cookRawGad()` will be called by freebird framework internally. Implementations of them must be provided! The following descriptions describe the signature and behavior of these two methods.  
 
 <a name ="API__cookRawDev"></a>
+<br />
 ********************************************
-### _cookRawDev(dev, rawDev, done)
+### nc._cookRawDev(dev, rawDev, done)
 
-According to the low-level device data object `rawDev`, use `dev.set('net')` and `dev.set('attrs')` to fill the [**Device  Instance Data**](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreBuild_cht.md#Info_Dev). At the end, call `done(err, dev)` return to netcore。  
+Fill the data required by the `dev` instance with [netInfoObj and devAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Unified-data-model#setter) via `dev.set()` method, where netInfoObj and devAttrsObj may be built from the `rawDev` data and some additional requests to the remote device. When transform procedure accomplishes, call `done(err, dev)` to pass the fullfilled `dev` instance to the framework.  
 
 **Arguments:**  
 
 1. `dev` (_Object_): Deivce instance.  
-2. `rawDev` (_Object_): Raw device data object. 
-3. `done` (_Function_): `function (err, dev) {}`. Return `dev` to netcore.
+2. `rawDev` (_Object_): Raw device data. 
+3. `done` (_Function_): `function (err, dev) {}`. Pass the fullfilled `dev` to the framework.  
 
 **Returns:**  
 
@@ -25,6 +25,8 @@ According to the low-level device data object `rawDev`, use `dev.set('net')` and
 **Examples:**  
   
 ```js
+// An simple implementation of the device model transformer
+
 nc._cookRawDev = function (dev, rawDev, done) {
     dev.set('net', {
         role: 'router',
@@ -47,9 +49,10 @@ nc._cookRawDev = function (dev, rawDev, done) {
 <a name ="API__cookRawGad"></a>
 <br />
 ********************************************
-### _cookRawGad(gad, rawGad, done)
+### nc._cookRawGad(gad, rawGad, done)
 
 According to the low-level gadget data object `rawGad`, Use `gad.set('panel')` and `gad.set('attrs')` to fill the [**Gadget Instance Data**](https://github.com/freebirdjs/freebird-base/blob/master/docs/NetcoreBuild_cht.md#Info_Gad). At the end, call `done(err, gad)` return to netcore。  
+    - According to `rawGad` content, ues `gad.set('panel')` and `gad.set('attrs')` fill in the gadget attributes. Then call `done(err, dev)` and fill the of the `gad` to netcore.
 
 **Arguments:**  
 
