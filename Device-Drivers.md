@@ -1,17 +1,33 @@
-* Device Drivers, package the driver with Object `{ read, write, identify }`, then use `nc.registerDevDrivers(devDrvs)` to register with netcore.
-
-#### Arguments and Description for each Method of the Device Drivers 
-* read: `function(permAddr, attrName, done) {}`
-    - Read device attribute from the remote device. Where `permAddr` is the device permanent address and `attrName` is attribute name. Called `done(err, val)` after done.
-* write: `function(permAddr, attrName, val, done) {}, ),`
-    - Remotely write a value to an attribute on the device. Where `permAddr` is the device permanent address, `attrName` is attribute name and `val` is attribute value to write to the device. Called `done(err, val)` after done.
-* identify: `function(permAddr, done) {}`
-    - Identify a device in the network. Where `permAddr` is the device permanent address. Called `done(err)` after done. This method is optional.
-
-
-<a name ="API_read"></a>
+<br />
+These document describes the signature and behavior of each device operation driver should have.  
+  
+The netcore implementors have responsibility to implement these drivers. After the drivers are ready, you can put them into an object in the shape of
+  
+```js
+var devDrvs = {
+    read: function(done) {},
+    write: function(done) {},
+    identify: function(mode, done) {}
+}
+````
+  
+, and then call `nc.registerDevDrivers(devDrvs)` to register them to the netcore.
+<br />
 ********************************************
-### read(permAddr, attrName, callback)
+
+## Device Operation Drivers
+
+| Driver                     | Mandatory | Signature                                    | Description                                           |
+|----------------------------|-----------|----------------------------------------------|-------------------------------------------------------|
+| [read](#API_read)          | required  | `function(permAddr, attrName, done) {}`      | Read device attribute from the remote device.         |
+| [write](#API_write)        | required  | `function(permAddr, attrName, val, done) {}` | Remotely write a value to an attribute on the device. |
+| [identify](#API_identify)  | optional  | `function(permAddr, done) {}`                | Identify a device in the network.                     |
+
+  
+<a name ="API_read"></a>
+<br />
+********************************************
+### read(permAddr, attrName, done)
 
 Read device attribute from the remote device.
 
@@ -19,7 +35,7 @@ Read device attribute from the remote device.
 
 1. `permAddr` (_String_): Device permanent address.
 2. `attrName` (_String_): Attribute name. 
-3. `callback` (_Function_): `function (err, val) {}`. `val` (_Depends_) is the attribute value.  
+3. `done` (_Function_): `function (err, val) {}`. `val` (_Depends_) is the attribute value.  
 
 **Returns:**  
 
@@ -29,10 +45,11 @@ Read device attribute from the remote device.
   
 ```js
 var devDrvs = {
-    read: function (permAddr, attrName, callback) {
-        // your implementation
+    read: function (permAddr, attrName, done) {
+        // your implementation here
 
-        callback(null, data);  // call at the end
+        // call done with the read data when operation accomplished
+        done(null, data);
     },
     ...
 };
@@ -41,7 +58,7 @@ var devDrvs = {
 <a name ="API_write"></a>
 <br />
 ********************************************
-### write(permAddr, attrName, val, callback)
+### write(permAddr, attrName, val, done)
 
 Remotely write a value to an attribute on the device.
 
@@ -50,7 +67,7 @@ Remotely write a value to an attribute on the device.
 1. `permAddr` (_String_): Device permanent address.
 2. `attrName` (_String_): Attribute name.  
 3. `val` (_Depends_): Attribute value to write to the device.  
-4. `callback` (_Function_): `function (err[, val]) {}`. `val` (_Depends_) is the written value. 
+4. `done` (_Function_): `function (err[, val]) {}`. `val` (_Depends_) is the written value. 
 **Returns:**  
 
 * _none_  
@@ -59,10 +76,11 @@ Remotely write a value to an attribute on the device.
   
 ```js
 var devDrvs = {
-    write: function (permAddr, attrName, val, callback) {
-        // your implementation
+    write: function (permAddr, attrName, val, done) {
+        // your implementation here
 
-        callback(null[, data]);  // call at the end
+        // call done (with the written data) when operation accomplished
+        done(null[, data]);  // data is optional but highly recommanded
     },
     ...
 };
@@ -71,14 +89,14 @@ var devDrvs = {
 <a name ="API_identify"></a>
 <br />
 ********************************************
-### identify(permAddr, callback)
+### identify(permAddr, done)
 
 Identify a device in the network. If remote device does not implement this feature, it would be inapplicable.
 
 **Arguments:**  
 
 1. `permAddr` (_String_): Device permanent address.
-2. `callback` (_Function_): `function (err, permAddr) {}`. `permAddr` (_String_) is the permanent address which device to be identified.  
+2. `done` (_Function_): `function (err, permAddr) {}`. `permAddr` (_String_) is the permanent address which device to be identified.  
 
 **Returns:**  
 
@@ -88,13 +106,17 @@ Identify a device in the network. If remote device does not implement this featu
   
 ```js
 var devDrvs = {
-    identify: function (permAddr, callback) {
-        // your implementation
+    identify: function (permAddr, done) {
+        // your implementation here
 
-        callback(null, permAddr);  // call at the end
+        // call done with the device permAddr when operation accomplished
+        done(null, permAddr);
     },
     ...
 };
 ```
 
 <br />
+  
+<br />
+  
