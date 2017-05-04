@@ -46,59 +46,25 @@ The instance of this class contains the device network information and attribute
 
 ## Gadget Class
   
-The instance of this class contains the application information and attributes of a gadget, such as its classId, manufacturer name, and hardware version. The network data and attributes are described by [netInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#netinfoobj-network-information) and [devAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#devattrsobj-attributes-on-the-remote-device) objects, respectively.
+The instance of this class contains the application information (panel info) and attributes of a gadget. The application information and attributes are described by [panelInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#panelinfoobj-panel-information) and [gadAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#gadattrsobj-attributes-on-the-remote-gadget) objects, respectively.
 
+### Getter
 
-https://github.com/freebirdjs/freebird-base/wiki/Gadget-Class#API_get
-https://github.com/freebirdjs/freebird-base/wiki/Gadget-Class#API_set
+* Use API [gad.get()](https://github.com/freebirdjs/freebird-base/wiki/Gadget-Class#API_get) to get the interested information about the gadget.
+* Example: `gad.get('panel')`, `dev.get('attrs')`, `dev.get('permAddr')`, `dev.get('location')`, .etc
 
+### Setter
 
-* Gadget Class
-    - About the information in a gadget, the most important is the application information. You can use the gadget's method `gad.set('panel', panelInfoObj)` to set its basic information.
-    - The gadget must have attributes associated with its application. As for what attributes should a gadget have, it is determined by the `classId` that defined by `panelInfoObj`.
-    - `classId` should follow the 51 kinds of Objects provided by IPSO to define its name. [This document](https://github.com/PeterEB/smartobject/blob/master/docs/templates.md) of smartobject lists the supported Object Ids, which also indicates the attributes that a gadget must have. 
-    - After the developer decides the `classId`, the developer also has the responsibility to fill the gadget attribute. You can use gadget's method `gad.set('attrs', gadAttrsObj)` to fill the attributes. 
-    - The format of `panelInfoObj` and `gadAttrsObj` is listed in [section 5](#Info_Gad). 
+* Use API [gad.set()](https://github.com/freebirdjs/freebird-base/wiki/Gadget-Class#API_set) to set data to the gadget.
+* Use `gad.set('panel', panelInfoObj)` to set panel information of the gadget. The `classId` property is a must and it is an IPSO-defined identifier in string, which tells the kind of this gadget is, for example, 'temperature', 'presence', 'buzzer', .etc. Please see [**panelInfoObj <<Important>>**](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#Gad_important) for details.  
+  
+| Property     | Type    | Mandatory | Description                                    |
+|--------------|---------|-----------|------------------------------------------------|
+| classId      | String  | required  | IPSO-defined identifier to _classify_ a gadget |
+| profile      | String  | optional  | The profile of this object. e.g., `'HA'` (which means home automation)  |
 
-<a name="Info_Dev"></a>
+  
 <br />
-********************************************
-## 4. Unified Device Data Model: device instance data settings
-
-To set network information for a device, use its method `dev.set('net', netInfoObj)` to do this; To set attributes for a device, use its method `dev.set('attrs', devAttrsObj)` to do this.
-
-### dev.set('net', netInfoObj)
-
-
-### dev.set('attrs', devAttrsObj)
-
-<a name="Info_Gad"></a>
+  
 <br />
-********************************************
-## 5. Unified Gadget Data Model: gadget instance data settings
-
-To set panel information for a gadget, use its method `gad.set('panel', panelInfoObj)` to do this.
-
-### gad.set('panel', panelInfoObj)
-
-* Panel information means that an object seems to have a brand to show what it is. The object `panelInfoObj` currently has only two fields. One is `classId`  and the other is `profile`. `classId` is optional. Because it will show what the gadget is. e.g., a lamp, a temperature sensor, or a power switch.
-
-| Property     | Type    | Mandatory | Description                                   |
-|--------------|---------|-----------|-----------------------------------------------|
-| classId      | String  | required  | The class identifier of this object. Currently accept only 51 kinds of smart objects defined by IPSO. Please use the string value of Object Id to fill in `classId`. e.g., `'dIn'`, `'aIn'`, `'generic'`, `'temperature'`, `'humidity'`, etc.                           |
-| profile      | String  | optional  | The profile of this object. e.g., `'HA'`                                   |
-
-* Currently accepted `classId` a total of 51 (IPSO definition), they are strings
-    - 'dIn', 'dOut'  
-    - 'aIn', 'aOut'  
-    - 'generic', 'illuminance', 'presence', 'temperature', 'humidity'  
-    - 'pwrMea' 
-    - 'actuation', 'setPoint', 'loadCtrl', 'lightCtrl', 'pwrCtrl'  
-    - 'accelerometer', 'magnetometer', 'barometer'
-    - 'voltage', 'current', 'frequency', 'depth', 'percentage', 'altitude', 'load', 'pressure'
-    - 'loudness', 'concentration', 'acidity', 'conductivity', 'power', 'powerFactor', 'distance'
-    - 'energy', 'direction', 'time', 'gyrometer', 'colour', 'gpsLocation', 'positioner', 'buzzer'
-    - 'audioClip', 'timer', 'addressableTextDisplay', 'onOffSwitch', 'levelControl'
-    - 'upDownControl', 'multipleAxisJoystick', 'rate', 'pushButton', 'multistateSelector'
-
-<a name="Apis"></a>
+  
