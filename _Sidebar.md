@@ -15,7 +15,7 @@
 **Design Your Own Netcore**
 
 * [[Workflow]] (TBD)
-* [[Unified data model]] (TBD)
+* [[Unified data model]]
 * [[APIs for Implementer]] (TBD)
 * **What should be implemented**
     - [[Model Transformer]] (TBD)
