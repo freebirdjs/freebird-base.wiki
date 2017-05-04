@@ -18,7 +18,7 @@
 * [[Unified data model]]
 * [[APIs for Implementer]]
 * **What should be implemented**
-    - [[Model Transformer]] (TBD)
+    - [[Model Transformer]]
     - [[Network Drivers]] (TBD)
     - [[Device Drivers]] (TBD)
     - [[Gadget Drivers]] (TBD)
