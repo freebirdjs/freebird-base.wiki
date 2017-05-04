@@ -1,8 +1,8 @@
 <br />
   
-This document gives the Netcore APIs for implementers, **not for Netcore users**!
+This document gives the Netcore APIs for implementers to call, **not for Netcore users**!
   
-## Netcore APIs for Implementers to Call
+## Netcore APIs for Implementers
   
 | API                                                 | Description                                                                                    |
 |-----------------------------------------------------|------------------------------------------------------------------------------------------------|
