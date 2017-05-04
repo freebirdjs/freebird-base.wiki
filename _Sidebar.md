@@ -21,7 +21,7 @@
     - [[Model Transformer]]
     - [[Network Drivers]]
     - [[Device Drivers]]
-    - [[Gadget Drivers]] (TBD)
+    - [[Gadget Drivers]]
  
 **Appendix**
 
