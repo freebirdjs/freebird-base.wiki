@@ -1,5 +1,5 @@
 <br />
-  
+
 Freebird uses two unified data models **Device Class** and **Gadget Class** to represent the real-world **device** and **gadget** respectively.  
   
 <br />
@@ -7,7 +7,7 @@ Freebird uses two unified data models **Device Class** and **Gadget Class** to r
 
 ## Device Class
   
-The instance of this class contains the device network information and attributes, such as the network address, manufacturer name, and hardware version. The network data and attributes are described by [netInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#netinfoobj-network-information) and [devAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#devattrsobj-attributes-on-the-remote-device) objects, respectively.
+The instance of this class contains the device network information and attributes, such as its network address, manufacturer name, and hardware version. The network data and attributes are described by [netInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#netinfoobj-network-information) and [devAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#devattrsobj-attributes-on-the-remote-device) objects, respectively.
 
 ### Getter
 
@@ -17,30 +17,41 @@ The instance of this class contains the device network information and attribute
 ### Setter
 
 * Use API [dev.set()](https://github.com/freebirdjs/freebird-base/wiki/Device-Class#API_set) to set data to the device.
-* Exmaple: `dev.set('net', netInfoObj)`, `dev.set('attrs', partial_devAttrsObj)`, .etc
-* The object `netInfoObj` accepts the fields shown in the following table, where only `address` is required.
+* Use `dev.set('net', netInfoObj)` to set network information of the device. The `address` property is a must.  
+
 
 | Property     | Type    | Mandatory | Description                                   |
 |--------------|---------|-----------|-----------------------------------------------|
 | address      | Object  | required  | Device address object `{ permanent, dynamic }`, where `permanent` is the permanent address and `dynamic` is dynamic address for the device. Noted that `permanent` address must be a string and `dynamic` address can be either a string or a number. |
 | role         | String  | optional  | The network role of the device which depends on the protocol, e.g., zigbee may use 'router', 'end-device', and BLE may use 'central', 'peripheral'               |
-| parent       | String  | optional  | The permanent address of the device's parent node. If a device is directly centralized to the netcore (star topology), then this field must be '0'. The default value of this field is '0'.                            |
+| parent       | String  | optional  | The permanent address of the device's parent node. If a device is directly centralized to the netcore (star topology), then this field must be '0'. The default value is '0'.                            |
 | maySleep     | Boolean | optional  | Set this field to `true` if the device may enter sleep mode. The default value is `false`.            |
 | sleepPeriod  | Number  | optional  | This field is valid when `maySleep` is `true`. Set the number of seconds if you know the sleeping duraiton of the device. Freebird uses this value for device status checking algorithm.                           |
 
-* All propertys in `devAttrsObj` are optional but should be filled as possible as you can. In order to meet these fields, you may need to remotely read the device attribute a few times.
+
+* Use `dev.set('attrs', devAttrsObj)` to set device attributes. All propertys in `devAttrsObj` are optional but you should fill then as much as you can. You may need to remotely read the device attributes to get all data you need.  
 
 | Property     | Type    | Mandatory | Description                                   |
 |--------------|---------|-----------|-----------------------------------------------|
 | manufacturer | String  | optional  | Manufacturer name or identifier               |
-| model        | String  | optional  | Hardware module model                         |
-| serial       | String  | optional  | Hardware serial or serial number              |
-| version      | Object  | optional  | The attributes of this object `{ hw, sw, fw }` are used to record the version number of the hardware (`hw`), software (`sw`), and firmware (`fw`). The version number must be a string.                             |
-| power        | Object  | optional  | This object `{ type, voltage }` is used to record the power supply type of the hardware. Where the `type` attribute accepts the `'line'`, `'battery'`, or `'harvester'` three strings to represent the power supply type, and the voltage is filled with the string containing the unit. e.g., `'5 V'`                        |
-
+| model        | String  | optional  | Model name                                    |
+| serial       | String  | optional  | Serial number                                 |
+| version      | Object  | optional  | This object in shape of `{ hw, sw, fw }` is to record the hardware (hw), software (sw), and firmware (fw) verions. The version must be a string.                             |
+| power        | Object  | optional  | This object in shape of `{ type, voltage }` is to record the power supply type, where `type` can be 'line', 'battery', or 'harvester', and `voltage` is a string with an unit. e.g., '5 V'                        |
 
 
 <br />
+<br />
+  
+
+## Gadget Class
+  
+The instance of this class contains the application information and attributes of a gadget, such as its classId, manufacturer name, and hardware version. The network data and attributes are described by [netInfoObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#netinfoobj-network-information) and [devAttrsObj](https://github.com/freebirdjs/freebird-base/wiki/Data-Object-Formats#devattrsobj-attributes-on-the-remote-device) objects, respectively.
+
+
+https://github.com/freebirdjs/freebird-base/wiki/Gadget-Class#API_get
+https://github.com/freebirdjs/freebird-base/wiki/Gadget-Class#API_set
+
 
 * Gadget Class
     - About the information in a gadget, the most important is the application information. You can use the gadget's method `gad.set('panel', panelInfoObj)` to set its basic information.
