@@ -19,7 +19,7 @@
 * [[APIs for Implementer]]
 * **What should be implemented**
     - [[Model Transformer]]
-    - [[Network Drivers]] (TBD)
+    - [[Network Drivers]]
     - [[Device Drivers]] (TBD)
     - [[Gadget Drivers]] (TBD)
  
