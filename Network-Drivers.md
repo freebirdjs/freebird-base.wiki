@@ -1,4 +1,22 @@
-* Network Drivers, package the driver with Object `{start, stop, reset, permitJoin, remove, ban, unban, ping}`, then use `nc.registerNetDrivers(netDrvs)` to register with netcore.
+<br />
+These document describes the signature and behavior of each netowrk management driver should have. The netcore implementors have responsibility to implement these drivers.  
+
+After the drivers are ready, you can put them into an object in the shape of `{ start, stop, reset, permitJoin, remove, ban, unban, ping }`, and then call `nc.registerNetDrivers(netDrvs)` to register then to the netcore.  
+
+
+| Driver     | Mandatory | Signature                     | Description                                   |
+|------------|-----------|-------------------------------|-----------------------------------------------|
+| start      | required  | `function(done) {}`           | Device address object `{ permanent, dynamic }`, where `permanent` is the permanent address and `dynamic` is dynamic address for the device. Noted that `permanent` address must be a string and `dynamic` address can be either a string or a number. |
+| stop       | required  | `function(done) {}`           | The network role of the device which depends on the protocol, e.g., zigbee may use 'router', 'end-device', and BLE may use 'central', 'peripheral'               |
+| reset      | required  | `function(mode, done) {}`     | The permanent address of the device's parent node. If a device is directly centralized to the netcore (star topology), then this field must be '0'. The default value is '0'.                            |
+| permitJoin | required  | `function(duration, done) {}` | Set this field to `true` if the device may enter sleep mode. The default value is `false`.            |
+| remove     | required  | `function(permAddr, done) {}` | This field is valid when `maySleep` is `true`. Set the number of seconds if you know the sleeping duraiton of the device. Freebird uses this value for device status checking algorithm.                           |
+| ban        | optional  | `function(permAddr, done) {}` | This field is valid when `maySleep` is `true`. Set the number of seconds if you know the sleeping duraiton of the device. Freebird uses this value for device status checking algorithm.                           |
+| unban      | optional  | `function(permAddr, done) {}` | This field is valid when `maySleep` is `true`. Set the number of seconds if you know the sleeping duraiton of the device. Freebird uses this value for device status checking algorithm.                           |
+| ping       | required  | `function(permAddr, done) {}` | This field is valid when `maySleep` is `true`. Set the number of seconds if you know the sleeping duraiton of the device. Freebird uses this value for device status checking algorithm.                           |
+
+
+
 
 #### Arguments and Description for each Method of the Network Drivers 
 * start: `function(done) {}`
