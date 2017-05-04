@@ -1,5 +1,40 @@
-## Constructor
-### Netcore
+<br />
+This document gives the Netcore APIs for implementers, **not for Netcore users**!
+
+<br />
+## Netcore APIs for Implementers to Call
+
+* Create a netcore
+* .registerNetDrivers()
+* .registerDevDrivers()
+* .registerGadDrivers()
+* .commitReady()
+* .commitDevNetChanging()
+* .commitDevIncoming()
+* .commitDevLeaving()
+* .commitGadIncoming()
+* .commitDevReporting()
+* .commitGadReporting()
+* .dangerouslyCommitGadReporting()
+
+
+| API                                                 | Description                                                                                    |
+|-----------------------------------------------------|------------------------------------------------------------------------------------------------|
+| [Create a netcore](#API_createNetcore)              | Use `require('freebird-base').createNetcore()` to create a new instance of Netcore.            |
+| [registerNetDrivers()](#API_registerNetDrivers)     | Register network drivers to the netcore.                                                       |
+| [registerDevDrivers()](#API_registerDevDrivers)     | Register device drivers to the netcore.                                                        |
+| [registerGadDrivers()](#API_registerGadDrivers)     | Register gadget drivers to the netcore.                                                        |
+| [commitReady()](#API_commitReady)                   | Tell the netcore that the network controller is ready.                                         |
+| [commitDevNetChanging()](#API_commitDevNetChanging) | When a device changes its status, tell the netcore.                                            |
+| [commitDevIncoming()](#API_commitDevIncoming)       | When a device is coming into the network, tell the netcore.                                    |
+| [commitDevLeaving()](#API_commitDevLeaving)         | When a device  is leaving from the network, tell the netcore.                                  |
+| [commitGadIncoming()](#API_commitGadIncoming)       | When a gadget is coming into the network, tell the netcore.                                    |
+| [commitDevReporting()](#API_commitDevReporting)     | When a device reports its attribtue(s), tell the netcore.                                      |
+| [commitGadReporting()](#API_commitGadReporting)     | When a gadget reports its attribtue(s), tell the netcore.                                      |
+| [dangerouslyCommitGadReporting()](#API_dangerouslyCommitGadReporting) | When a gadget reports its attribtue(s), tell the netcore. If attribute does not exist, netcore will append it to the gadget. |
+
+
+### Create a netcore 
 
 <a name ="API_Netcore"></a>
 ********************************************
