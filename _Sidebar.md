@@ -20,7 +20,7 @@
 * **What should be implemented**
     - [[Model Transformer]]
     - [[Network Drivers]]
-    - [[Device Drivers]] (TBD)
+    - [[Device Drivers]]
     - [[Gadget Drivers]] (TBD)
  
 **Appendix**
