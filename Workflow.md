@@ -78,6 +78,8 @@ This document introduces the workflow of how to design your own netcore for free
 * Optional drivers: readReportCfg and writeReportCfg
 * [Example](https://github.com/freebirdjs/freebird-netcore-mqtt/blob/master/lib/drivers/gadDrivers.js)
 
+********************************************
+<br />
 
 When the developer meets the above requirements. Netcore will be able to work in the freebird framework.  
 
