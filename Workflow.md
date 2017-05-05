@@ -1,27 +1,70 @@
 
-This document introduces things that you should know about how to create your own netcore for freebird framework.
-
-<a name="Netcore"></a>
 <br />
-********************************************
-## 1. What is netcore?
 
-Netcore is a network controller which equips with implementation of freebird-defined methods to accomplish operations of network transportation and management.  
+This document introduces the workflow of how to design your own netcore for freebird framework to manage your machine network.  
 
-<a name="Developers"></a>
 <br />
-********************************************
-## 3. Netcore Implementors Responsibilties
 
-1. Every time when netcore start and ready, the developer should call `nc.commitReady()` to notify freebird that it is ready (When the low-level boot, reboot, soft/hard reset, the low-level must use this API to notify freebird).
-2. Need to implement `nc._cookRawDev()` and `nc._cookRawGad()` two methods to tell freebird how the low-level device or gadget raw data objects into Device Class and Gadget Class objects. In the implementation of the content, the developer must use `dev.set('net', netInfoObj)`, `dev.set('attrs', devAttrsObj)`, `gad.set('panel ', panelInfoObj)` and `gad.set('attrs', gadAttrsObj)` to complete the setup of the device and the gadget.
-3. Need to implement network management, device control and gadget control drivers. These three types of drivers must use the netcore methods `nc.registerNetDrivers()`, `nc.registerDevDrivers()` and `nc.registerGadDrivers()` to register the driver to netcore. When netcore starts (`start ()`), it will checks drivers to see if they are complete. If not, netcore will throw an error to remind the developer to implement the driver.
-4. When a new device is incoming to the low-level network, the developer must call `nc.commitDevIncoming()` to notify the netcore that the network has a device incoming.
-5. When a device is incoming to the network. The developer has the responsibility to find what the application is on the device and generate the corresponding gadget raw data based on certain rules, and then call `nc.commitGadIncoming()` to notify the netcore.
-6. When a device leaves the network. The developer has the responsibility to call `nc.commitDevLeaving()` to notify the netcore which device is leaving.
-7. When the low-level receives a attribute change or notification about the device. It must using `nc.commitDevReporting()` to report to the netcore. 
-8. When the low-level receives a attribute change or notification about the gadget. It must using `nc.commitGadReporting()` to report to the netcore.  
-9. When the low-level receives a network change about the device. It must using `nc.commitDevNetChanging()` to report to the netcore. The network change include any attributes of `{role, parent, maySleep, sleepPeriod, address: { dynamic } }`.
+
+## The workflow of designing your own netcore
+
+<br />
+
+**Step 1** > Create a netcore from freebird-base
+
+* [API: fbBase.createNetcore()](https://github.com/freebirdjs/freebird-base/wiki/APIs-for-Implementer#API_createNetcore)
+* [Example](https://github.com/freebirdjs/freebird-netcore-mqtt/blob/master/lib/netcore-mqtt.js#L30)
+
+********************************************
+<br />
+
+**Step 2** > Use netcore commit APIs to pass messages from low-layer to freebird. These APIs are:
+
+* nc.commitReady()
+* nc.commitDevIncoming(), nc.commitDevLeaving(), nc.commitDevNetChanging(), nc.commitDevReporting()
+* nc.commitGadIncoming(), nc.commitGadReporting(), nc.dangerouslyCommitGadReporting()
+* [Short descriptions of these commit APIs](https://github.com/freebirdjs/freebird-base/wiki/APIs-for-Implementer#netcore-apis-for-implementers)
+* Example: [commitDevIncoming](https://github.com/freebirdjs/freebird-netcore-mqtt/blob/master/lib/handlers/devIncomingHdlr.js#L15), [commitGadIncoming](https://github.com/freebirdjs/freebird-netcore-mqtt/blob/master/lib/handlers/devIncomingHdlr.js#L35)
+
+********************************************
+<br />
+
+**Step 3** > Implement the template method nc._cookRawDev to transform the low-layer raw device into instance of the Device class.
+* Use `dev.set('net', netInfoObj)` and `dev.set('attrs', devAttrsObj)` to set up the device network information and attributes.
+
+
+********************************************
+<br />
+
+**Step 4** > Implement the template method nc._cookRawGad to transform the low-layer raw gadget into instance of the Gadget class.
+* Use `gad.set('panel ', panelInfoObj)` and `gad.set('attrs', gadAttrsObj)` to set up the gadget application information and attributes.
+
+
+********************************************
+<br />
+
+**Step 5** > Implement the network management drivers and register them with nc.registerNetDrivers().
+* Mandatory drivers: start, stop, reset, permitJoin, remove, and ping
+* Optional drivers: ban, unban
+* If any of the mandatory drivers is missing, freebird will throw you an error at starting.
+
+
+********************************************
+<br />
+
+**Step 6** > Implement the device operation drivers and register them with nc.registerDevDrivers().
+* Mandatory drivers: read and write
+* Optional drivers: identify
+* If any of the mandatory drivers is missing, freebird will throw you an error at starting.
+
+
+********************************************
+<br />
+
+**Step 7** > Implement the gadget operation drivers and register them with nc.registerGadDrivers().
+* Mandatory drivers: read, write, and exec
+* Optional drivers: readReportCfg and writeReportCfg
+
 
 When the developer meets the above requirements. Netcore will be able to work in the freebird framework. In summary, a netcore developer must provide the following implementation:
 
